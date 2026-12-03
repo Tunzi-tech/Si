@@ -7,3 +7,13 @@ body { background: #080d1b; color: #f4f6ff; font-family: Arial, Helvetica, sans-
 h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; margin: .1em 0; font-weight: 600; background: linear-gradient(120deg, #fff, #9bd9ff 50%, #c6a4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .intro { z-index: 1; max-width: 32rem; font-size: clamp(1rem, 2.8vw, 1.25rem); line-height: 1.7; color: #c0cbe2; }
 .status { z-index: 1; margin-top: 2rem; border: 1px solid #33415e; border-radius: 999px; padding: .65rem 1rem; color: #9eafd0; font-size: .85rem; }
+
+.auth-title { font-size: clamp(3.5rem, 12vw, 6rem); }
+.auth-form { z-index: 1; display: grid; gap: .75rem; width: min(100%, 22rem); text-align: left; margin-top: 1rem; }
+.auth-form label { color: #c0cbe2; font-size: .9rem; }
+.auth-form input { width: 100%; border: 1px solid #33415e; border-radius: 12px; padding: .9rem 1rem; color: #f4f6ff; background: #10182a; font: inherit; }
+.auth-form button, .auth-button { border: 1px solid #7398ef; border-radius: 999px; padding: .85rem 1.1rem; background: linear-gradient(120deg, #477de8, #6b3cc7); color: white; font: inherit; cursor: pointer; }
+.auth-form button:disabled { opacity: .65; cursor: wait; }
+.auth-message { z-index: 1; color: #b9d9ff; max-width: 25rem; }
+.back-link { z-index: 1; margin-top: 1.5rem; color: #a8c9ff; }
+.access-link { text-decoration: none; cursor: pointer; }
