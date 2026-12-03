@@ -108,3 +108,112 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .form-two-columns { grid-template-columns: 1fr; }
   .modal-backdrop { padding: 10px; }
 }
+
+
+/* Sidebar navigation */
+.workspace-shell { display: flex; align-items: stretch; }
+.workspace-sidebar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 252px;
+  min-height: 100vh;
+  padding: 28px 18px 22px;
+  border-right: 1px solid rgba(151, 174, 224, .14);
+  background: rgba(9, 15, 30, .97);
+  backdrop-filter: blur(18px);
+}
+.sidebar-brand-row { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 34px; }
+.sidebar-brand-row .workspace-brand { font-size: 2rem; }
+.sidebar-section-label, .sidebar-account-label {
+  color: #7183a5;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.sidebar-section-label { padding: 0 12px 12px; }
+.sidebar-navigation { display: grid; gap: 6px; }
+.sidebar-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #9eacc6;
+  text-decoration: none;
+  font-size: .88rem;
+  transition: background .18s ease, color .18s ease;
+}
+.sidebar-nav-item:hover { background: rgba(113, 143, 211, .09); color: #e5edff; }
+.sidebar-nav-item.is-active {
+  border-color: rgba(112, 148, 230, .22);
+  background: linear-gradient(100deg, rgba(69, 105, 190, .22), rgba(95, 68, 165, .12));
+  color: #e7efff;
+}
+.sidebar-nav-icon { width: 20px; color: #a8c5ff; font-size: 1.2rem; text-align: center; }
+.sidebar-active-indicator { position: absolute; left: -18px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: #82a9ff; }
+.sidebar-bottom {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 10px 0;
+  border-top: 1px solid rgba(151, 174, 224, .12);
+}
+.sidebar-bottom .role-chip { justify-self: start; margin-bottom: 5px; }
+.sidebar-account-email { overflow: hidden; color: #c4cee2; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-signout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 11px;
+  border: 1px solid rgba(151, 174, 224, .17);
+  border-radius: 9px;
+  background: transparent;
+  color: #aebbd5;
+  text-align: left;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.sidebar-signout:hover { border-color: rgba(151, 174, 224, .35); color: #f0f4ff; }
+.sidebar-mobile-toggle, .sidebar-close, .sidebar-scrim { display: none; }
+.workspace-content {
+  width: min(1180px, calc(100% - 300px));
+  margin: 0 auto 0 calc(252px + (100% - 252px - min(1180px, 100% - 300px)) / 2);
+}
+@media (max-width: 850px) {
+  .workspace-sidebar { width: 248px; transform: translateX(-102%); transition: transform .22s ease; box-shadow: 20px 0 60px rgba(0, 0, 0, .28); }
+  .workspace-sidebar.is-open { transform: translateX(0); }
+  .sidebar-mobile-toggle {
+    position: sticky;
+    z-index: 25;
+    top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    align-self: flex-start;
+    margin: 12px 0 -50px 16px;
+    padding: 9px 13px;
+    border: 1px solid rgba(151, 174, 224, .2);
+    border-radius: 10px;
+    background: rgba(15, 24, 42, .94);
+    color: #eaf0ff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .sidebar-mobile-toggle span:first-child { color: #a9c6ff; font-size: 1.15rem; }
+  .sidebar-close { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #344361; border-radius: 50%; background: transparent; color: #dce5f8; font-size: 1.25rem; cursor: pointer; }
+  .sidebar-scrim { display: block; position: fixed; z-index: 29; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(2, 6, 15, .62); }
+  .workspace-content { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding-top: 86px; }
+}
+@media (max-width: 600px) {
+  .workspace-content { width: calc(100% - 32px); margin: 0 auto; padding-top: 82px; }
+  .sidebar-mobile-toggle { margin-left: 16px; }
+}
