@@ -37,6 +37,7 @@ export default function PlatformPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [selectedSectors, setSelectedSectors] = useState([]);
   const [notice, setNotice] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const isAdmin = member?.role === 'admin' && member?.status === 'approved';
 
@@ -270,16 +271,50 @@ export default function PlatformPage() {
 
   return (
     <main className="workspace-shell">
-      <header className="workspace-topbar">
-        <Link className="workspace-brand" href="/">Si</Link>
-        <div className="workspace-account">
-          <span>{session?.user?.email}</span>
-          {isAdmin && <span className="role-chip">Administrator</span>}
-          <button className="quiet-button" onClick={signOut}>Sign out</button>
-        </div>
-      </header>
+      <button
+        className="sidebar-mobile-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded={sidebarOpen}
+        onClick={() => setSidebarOpen(true)}
+      >
+        <span aria-hidden="true">☰</span>
+        <span>Si</span>
+      </button>
 
-      <section className="workspace-content">
+      {sidebarOpen && (
+        <button
+          className="sidebar-scrim"
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <aside className={"workspace-sidebar" + (sidebarOpen ? " is-open" : "")}>
+        <div className="sidebar-brand-row">
+          <Link className="workspace-brand" href="/">Si</Link>
+          <button className="sidebar-close" type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}>×</button>
+        </div>
+        <div className="sidebar-section-label">WORKSPACE</div>
+        <nav className="sidebar-navigation" aria-label="Main navigation">
+          <a className="sidebar-nav-item is-active" href="#entity-directory" onClick={() => setSidebarOpen(false)}>
+            <span className="sidebar-nav-icon" aria-hidden="true">◈</span>
+            <span>Entities</span>
+            <span className="sidebar-active-indicator" />
+          </a>
+        </nav>
+        <div className="sidebar-bottom">
+          {isAdmin && <span className="role-chip">Administrator</span>}
+          <span className="sidebar-account-label">SIGNED IN AS</span>
+          <span className="sidebar-account-email" title={session?.user?.email}>{session?.user?.email}</span>
+          <button className="sidebar-signout" onClick={signOut}>
+            <span aria-hidden="true">↗</span> Sign out
+          </button>
+        </div>
+      </aside>
+
+      <section className="workspace-content" id="entity-directory">
         <div className="workspace-heading">
           <div>
             <p className="workspace-kicker">SI / SHARED SPACE</p>
