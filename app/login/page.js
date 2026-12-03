@@ -39,7 +39,7 @@ export default function LoginPage() {
         <button type="submit" disabled={busy}>{busy ? 'Sending…' : 'Email me a sign-in link'}</button>
       </form>
       {message && <p className="auth-message" role="status">{message}</p>}
-      <Link className="back-link" href="/Si/">Back to home</Link>
+      <Link className="back-link" href="/">Back to home</Link>
     </main>
   );
 }
