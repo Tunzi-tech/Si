@@ -70,7 +70,7 @@ export default function PlatformPage() {
     const [entityResult, typeResult, sectorResult] = await Promise.all([
       supabase
         .from('entities')
-        .select('id, name, display_name, description, mission, legal_status, operational_status, scope, verification_status, city, country, created_at, entity_types(name), entity_sectors(sectors(name))')
+        .select('id, name, display_name, entity_type_id, description, mission, legal_status, operational_status, scope, verification_status, city, country, created_at, entity_types(name), entity_sectors(sectors(name))')
         .order('created_at', { ascending: false }),
       supabase
         .from('entity_types')
