@@ -5,7 +5,7 @@ export default function Home() {
       <p className="eyebrow">A new beginning</p>
       <h1>Si</h1>
       <p className="intro">A space for ideas, connection, and what comes next.</p>
-      <span className="status">The journey starts here.</span>
+      <a className="status access-link" href="/Si/login/">Enter the platform</a>
     </main>
   );
 }
