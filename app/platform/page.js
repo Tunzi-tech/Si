@@ -52,7 +52,7 @@ export default function PlatformPage() {
         <p className="intro">Signed in as {email}. Your private workspace will appear here.</p>
         <button className="auth-button" onClick={signOut}>Sign out</button>
       </>}
-      <Link className="back-link" href="/Si/">Home</Link>
+      <Link className="back-link" href="/">Home</Link>
     </main>
   );
 }
