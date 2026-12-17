@@ -104,7 +104,10 @@ export default function SubjectSpacePage({ subject }) {
     return () => { active = false; };
   }, []);
 
-  const visibleFeed = useMemo(() => activeTab === 'All activity' ? feed : feed.filter(item => item.type.toLowerCase().includes(activeTab.toLowerCase().replace('s',''))), [activeTab]);
+  const visibleFeed = useMemo(() => {
+    const typeByTab = { Questions: 'question', Invitations: 'invitation', Discoveries: 'discovery' };
+    return activeTab === 'All activity' ? feed : feed.filter(item => item.type.toLowerCase().includes(typeByTab[activeTab]));
+  }, [activeTab]);
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
