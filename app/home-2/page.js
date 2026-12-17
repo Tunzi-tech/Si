@@ -109,9 +109,18 @@ export default function HomePageTwo() {
         <Link className="home-two-brand" href="/">Si<span className="brand-point">.</span></Link>
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#discover">Discover</a>
-          <a href="#your-signals">Your signals</a>
-          <a href="#intentions">What to do</a>
+          <a href="#intentions">Your direction</a>
+          <a href="#your-signals">Interests</a>
         </nav>
+        <div className="signal-search-wrap signal-top-search">
+          <span>⌕</span>
+          <input
+            aria-label="Search interests and subjects"
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            placeholder="Search anything..."
+          />
+        </div>
         <div className="home-two-account">
           <span>{email}</span>
           <button className="home-two-button" onClick={signOut}>Sign out</button>
@@ -121,18 +130,8 @@ export default function HomePageTwo() {
       <section className="signal-hero" id="discover">
         <div className="signal-hero-copy">
           <p className="signal-eyebrow"><span /> A SPACE FOR WHAT DRAWS US IN</p>
-          <h1>What is on<br />your <span>mind?</span></h1>
-          <p className="signal-hero-lead">An idea you want to discuss. Something you want to play. A question you keep returning to. Start with what genuinely interests you.</p>
-          <div className="signal-search-wrap">
-            <span>⌕</span>
-            <input
-              aria-label="Search interests and subjects"
-              value={search}
-              onChange={event => setSearch(event.target.value)}
-              placeholder="Search a subject, question, or activity..."
-            />
-            <span className="signal-search-hint">EXPLORE</span>
-          </div>
+          <h1>What <span>pulls you in?</span></h1>
+          <p className="signal-hero-lead">Start with what attracts your curiosity — an idea, a question, a subject, or something you simply want to experience.</p>
         </div>
         <div className="signal-orbit-art" aria-hidden="true">
           <div className="orbit orbit-outer" />
@@ -145,6 +144,31 @@ export default function HomePageTwo() {
           <i className="orbit-dot dot-pink" />
         </div>
         <div className="signal-hero-foot"><span>01 — CURIOSITY</span><span>Every connection begins somewhere.</span></div>
+      </section>
+
+      <section className="signal-intentions-section" id="intentions">
+        <div className="signal-section-heading">
+          <div>
+            <p className="signal-eyebrow">CHOOSE YOUR WAY IN</p>
+            <h2>What would you like <span>to do?</span></h2>
+            <p className="signal-section-lead">Choose one or more ways you want to take part. You can explore, exchange, ask, or do something together.</p>
+          </div>
+        </div>
+        <div className="intention-grid">
+          {intentions.map(item => (
+            <button
+              type="button"
+              key={item.id}
+              className={'intention-card' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
+              onClick={() => toggleValue(item.id, selectedIntentions, setSelectedIntentions)}
+              aria-pressed={selectedIntentions.includes(item.id)}
+            >
+              <span className="intention-symbol">{item.symbol}</span>
+              <span className="intention-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
+              <span className="intention-check">{selectedIntentions.includes(item.id) ? '✓' : '+'}</span>
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="signal-section" id="your-signals">
@@ -175,31 +199,6 @@ export default function HomePageTwo() {
           {visibleSignals.length === 0 && <p className="signal-no-results">No exact match yet. Your subject can be something entirely new.</p>}
         </div>
         <p className="signal-create-note">Something missing? New subjects and more specific interests can be added as the space grows.</p>
-      </section>
-
-      <section className="signal-intentions-section" id="intentions">
-        <div className="signal-section-heading">
-          <div>
-            <p className="signal-eyebrow">A SUBJECT IS ONLY THE BEGINNING</p>
-            <h2>What would you like <span>to do with it?</span></h2>
-            <p className="signal-section-lead">The same interest can lead to different experiences. One person may want to talk; another may want to play, make, learn, or ask.</p>
-          </div>
-        </div>
-        <div className="intention-grid">
-          {intentions.map(item => (
-            <button
-              type="button"
-              key={item.id}
-              className={'intention-card' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
-              onClick={() => toggleValue(item.id, selectedIntentions, setSelectedIntentions)}
-              aria-pressed={selectedIntentions.includes(item.id)}
-            >
-              <span className="intention-symbol">{item.symbol}</span>
-              <span className="intention-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
-              <span className="intention-check">{selectedIntentions.includes(item.id) ? '✓' : '+'}</span>
-            </button>
-          ))}
-        </div>
       </section>
 
       <section className="signal-next-step">
