@@ -67,6 +67,103 @@ const spaces = {
   }
 };
 
+const topicGroups = {
+  philosophy: [
+    ['Meaning & purpose','Purpose, meaning of life, values, fulfilment, existence'],
+    ['Ethics & morality','Right and wrong, responsibility, justice, moral dilemmas'],
+    ['Identity & self','Personal identity, consciousness, selfhood, belonging'],
+    ['Society & politics','Power, freedom, community, social structures, citizenship'],
+    ['Ways of thinking','Logic, critical thinking, beliefs, bias, reasoning'],
+    ['Knowledge & truth','What we know, evidence, reality, certainty, perception'],
+    ['Mind & consciousness','Thought, emotion, awareness, memory, free will'],
+    ['Love & relationships','Connection, friendship, care, intimacy, human bonds'],
+    ['Life & death','Mortality, change, time, beginnings, endings'],
+    ['Art & beauty','Aesthetics, creativity, taste, interpretation'],
+    ['Technology & humanity','AI, progress, ethics of innovation, the future'],
+    ['Spirituality & existence','Wonder, faith, nature of existence, the unknown']
+  ],
+  games: [
+    ['Co-op & multiplayer','Team play, online co-op, shared worlds, party games'],
+    ['Competitive & esports','Ranked play, tournaments, strategy, esports communities'],
+    ['Casual & social games','Quick sessions, party games, friendly play'],
+    ['Indie games','Independent releases, hidden gems, small studios'],
+    ['PC gaming','PC games, platforms, setups, communities'],
+    ['Console gaming','PlayStation, Xbox, Nintendo and console communities'],
+    ['Mobile gaming','Mobile games, casual play, strategy and multiplayer'],
+    ['Tabletop & board games','Board games, card games, role-playing and game nights'],
+    ['Game discovery','Recommendations, reviews, new releases, gaming lists'],
+    ['Game design','Mechanics, level design, storytelling, player experience'],
+    ['Game development','Programming, engines, tools, production and publishing'],
+    ['Streaming & creators','Live streams, streamers, content creation, communities'],
+    ['Watch parties','Watching tournaments, streams, showcases together'],
+    ['Speedrunning','Routes, records, practice, community events'],
+    ['Mods & custom content','Mods, maps, skins, user-generated content'],
+    ['Virtual worlds & sandbox','Building, simulation, open worlds, creative play'],
+    ['Retro & arcade','Classic games, preservation, arcade culture'],
+    ['Game audio & music','Soundtracks, sound design, game audio'],
+    ['Challenges & game jams','Creative prompts, competitions, collaborative jams'],
+    ['Looking for players','Find teammates, squads, guilds and regular groups'],
+    ['Gaming hardware & setups','Controllers, keyboards, PCs, consoles and setups'],
+    ['Narrative & roleplay','Story-rich games, roleplay, interactive fiction']
+  ],
+  colors: [
+    ['Graphic & visual design','Identity, layouts, typography, posters'],
+    ['Photography','Street, portrait, landscape, documentary'],
+    ['Illustration & drawing','Digital art, sketching, painting, character art'],
+    ['3D & digital worlds','3D art, animation, environments, rendering'],
+    ['Architecture & spaces','Buildings, interiors, urban and spatial design'],
+    ['Fashion & style','Clothing, styling, textiles, personal expression'],
+    ['Film & visual storytelling','Cinema, video, editing, visual narratives'],
+    ['Color & composition','Palettes, visual harmony, contrast, form'],
+    ['Creative tools','Software, workflows, techniques, resources'],
+    ['Art movements & culture','History, movements, artists, visual culture'],
+    ['Creative challenges','Prompts, collaborations, practice, feedback'],
+    ['Portfolios & projects','Showcase work, find collaborators, develop ideas']
+  ],
+  science: [
+    ['Space & astronomy','Cosmos, planets, stars, exploration'],
+    ['Physics','Matter, energy, forces, quantum ideas'],
+    ['Biology & life','Living systems, evolution, cells, biodiversity'],
+    ['Earth & climate','Geology, oceans, climate, environment'],
+    ['Technology & computing','Computers, software, networks, emerging tech'],
+    ['Artificial intelligence','Machine learning, AI applications, ethics'],
+    ['Engineering & invention','Design, systems, robotics, making'],
+    ['Mathematics','Patterns, numbers, logic, applied mathematics'],
+    ['Psychology & behavior','Mind, learning, perception, behavior'],
+    ['Health & human body','Human biology, neuroscience, wellbeing science'],
+    ['Research & discoveries','Papers, experiments, breakthroughs, methods'],
+    ['Future possibilities','Speculation grounded in science, emerging ideas']
+  ],
+  music: [
+    ['Music discovery','New artists, genres, recommendations'],
+    ['Listening together','Listening rooms, shared albums, themed sessions'],
+    ['Music creation','Songwriting, composing, producing'],
+    ['Instruments & practice','Guitar, piano, drums, voice and more'],
+    ['Electronic & digital music','Electronic genres, synthesis, beatmaking'],
+    ['Genres & scenes','Jazz, rock, hip-hop, classical, ambient and more'],
+    ['Artists & culture','Artist stories, music history, scenes'],
+    ['Sound design','Foley, soundscapes, field recording'],
+    ['Live music & concerts','Gigs, festivals, concert meetups'],
+    ['Music technology','DAWs, plugins, recording and studio setups'],
+    ['Bands & collaboration','Find musicians, form groups, start projects'],
+    ['Radio, podcasts & spoken audio','Audio shows, storytelling, voice']
+  ],
+  life: [
+    ['Everyday experiences','Daily life, routines, small discoveries'],
+    ['Relationships & friendship','Connection, communication, boundaries'],
+    ['Personal growth','Learning, change, confidence, self-understanding'],
+    ['Work & direction','Careers, purpose, transitions, work life'],
+    ['Learning & education','Study, skills, curiosity, learning paths'],
+    ['Culture & society','Communities, traditions, social change'],
+    ['Home & lifestyle','Living spaces, habits, practical life'],
+    ['Travel & places','Journeys, local discoveries, places to meet'],
+    ['Wellbeing & balance','Rest, stress, energy, everyday balance'],
+    ['Decisions & uncertainty','Choices, risk, change, difficult moments'],
+    ['Creativity & hobbies','Interests, making, leisure, exploration'],
+    ['Stories & perspectives','Life stories, lessons, different viewpoints']
+  ]
+};
+
 const feed = [
   { type: 'CHALLENGE', author: 'Community prompt', initials: '✦', time: 'This week', title: 'Make something small with someone new.', body: 'Find one person in this space, exchange a playful idea, and turn it into a tiny shared experiment. Keep it simple and show what you discover.', replies: 6, tone: 'pink' },
   { type: 'QUESTION', author: 'Maya', initials: 'M', time: '8 min ago', title: 'Do we discover what we like, or do we learn to like what we discover?', body: 'I keep thinking about how much our environment shapes our taste. Curious how other people see this.', replies: 8, tone: 'violet' },
@@ -89,6 +186,7 @@ export default function SubjectSpacePage({ subject }) {
   const [roomDescription, setRoomDescription] = useState('');
   const [roomMode, setRoomMode] = useState('Open room');
   const [customRooms, setCustomRooms] = useState([]);
+  const [selectedTopic, setSelectedTopic] = useState('');
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -151,9 +249,6 @@ export default function SubjectSpacePage({ subject }) {
           <div className="space-intro-copy">
             <p className="space-kicker"><i /> SI COMMUNITY SPACE</p>
             <div className="space-title-row"><span className="space-emblem">{space.symbol}</span><h1>{space.name}</h1></div>
-            <h2>{space.tagline}</h2>
-            <p>{space.description}</p>
-            <div className="space-topic-list">{space.topics.map(topic => <span key={topic}>{topic}</span>)}</div>
             <div className="space-intro-actions"><a className="space-primary-action" href="#activity">Explore the conversations <span>↘</span></a><a className="space-secondary-action" href="#rooms">Find a room</a></div>
           </div>
           <section className="space-members-panel" aria-label="People in this space">
@@ -169,6 +264,12 @@ export default function SubjectSpacePage({ subject }) {
             <h3>Different people. Shared curiosity.</h3>
             <p className="space-members-caption">These people are here with you — exploring, exchanging, and taking part in the same space.</p>
           </section>
+        </section>
+
+        <section className="space-topic-explorer" aria-label={space.name + ' topics'}>
+          <div className="topic-explorer-heading"><div><p className="space-kicker">EXPLORE THE SUBJECT</p><h2>Find your corner of <span>{space.name}.</span></h2><p>Explore a specific area, or move between different interests whenever you like.</p></div><span>{topicGroups[subject]?.length || 0} AREAS TO EXPLORE</span></div>
+          <div className="space-topic-grid">{(topicGroups[subject] || []).map(([topic, detail], index) => <button type="button" className={'space-topic-card ' + (selectedTopic === topic ? 'is-selected' : '')} key={topic} onClick={() => { setSelectedTopic(old => old === topic ? '' : topic); setNotice(''); }}><span className="topic-card-number">{String(index + 1).padStart(2,'0')}</span><strong>{topic}</strong><small>{detail}</small><i>Explore ↗</i></button>)}</div>
+          {selectedTopic && <div className="selected-topic-bar"><span>YOUR CURRENT EXPLORATION</span><strong>{selectedTopic}</strong><button onClick={() => { setDraft('I would like to explore ' + selectedTopic + ' with others.'); document.getElementById('activity')?.scrollIntoView({behavior:'smooth'}); }}>Find conversations about this ↘</button><button className="topic-clear" onClick={() => setSelectedTopic('')}>Clear</button></div>}
         </section>
 
         <div className="space-preview-note"><span>i</span><p>This is a design preview with example activity. Real conversations, members, room attendance, and event bookings will appear here once those community features are connected to Si.</p></div>
@@ -187,7 +288,7 @@ export default function SubjectSpacePage({ subject }) {
             </section>
 
             <section className="community-section" id="activity">
-              <div className="community-section-heading"><div><p className="space-kicker">THE COMMUNITY</p><h2>What is happening <span>here.</span></h2><p>Questions, ideas, invitations, discoveries, and conversations from this space.</p></div><span className="activity-indicator"><i /> ACTIVITY PREVIEW</span></div>
+              <div className="community-section-heading"><div><p className="space-kicker">THE COMMUNITY</p><h2>What is happening <span>here.</span></h2><p>{selectedTopic ? 'Explore activity connected to ' + selectedTopic + ', or browse the wider community.' : 'Explore conversations, questions, challenges, invitations, and discoveries across this space.'}</p></div><span className="activity-indicator"><i /> BROWSE & PARTICIPATE</span></div>
               <div className="activity-composer">
                 <div className="composer-avatar">Y</div><div className="composer-content"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={'Bring a thought, question, discovery, or invitation into ' + space.name + '…'} rows={2} /><div className="composer-bottom"><span>Start a conversation or invite others in.</span><button onClick={postPrompt}>Share a thought <span>↗</span></button></div></div>
               </div>
