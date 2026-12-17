@@ -17,7 +17,7 @@ export default function LoginPage() {
     }
     setBusy(true);
     setMessage('');
-    const redirectTo = `${window.location.origin}/Si/platform/`;
+    const redirectTo = `${window.location.origin}/Si/choose/`;
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: redirectTo },
