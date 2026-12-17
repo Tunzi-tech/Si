@@ -187,6 +187,8 @@ export default function SubjectSpacePage({ subject }) {
   const [roomMode, setRoomMode] = useState('Open room');
   const [customRooms, setCustomRooms] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState('');
+  const [discoveryFilter, setDiscoveryFilter] = useState('All');
+  const [savedItems, setSavedItems] = useState([]);
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -207,6 +209,17 @@ export default function SubjectSpacePage({ subject }) {
     verifyAccess();
     return () => { active = false; };
   }, []);
+
+  const discoveryItems = [
+    ...feed.map(item => ({ id: 'feed-' + item.title, category: item.type === 'CHALLENGE' ? 'Challenges' : item.type === 'QUESTION' ? 'Conversations' : item.type === 'OPEN INVITATION' ? 'Invitations' : 'Discoveries', type: item.type.replace('OPEN INVITATION', 'INVITATION'), title: item.title, detail: item.body, when: item.time, people: item.replies + ' responses', action: item.type === 'CHALLENGE' ? 'Participate' : 'Join conversation' })),
+    ...space.rooms.map(room => ({ id: 'room-' + room.name, category: 'Rooms', type: 'OPEN ROOM', title: room.name, detail: room.detail, when: room.status, people: room.people + ' people here', action: 'Join room' })),
+    ...customRooms.map(room => ({ id: 'room-' + room.name, category: 'Rooms', type: 'COMMUNITY ROOM', title: room.name, detail: room.detail, when: room.status, people: room.people + ' here', action: 'Join room' })),
+    ...space.events.map(event => ({ id: 'event-' + event.name, category: 'Online events', type: 'ONLINE EVENT', title: event.name, detail: event.kind, when: event.time, people: 'Community gathering', action: 'Participate' })),
+    { id: 'meetup-' + subject, category: 'Real-life meetups', type: 'IN-PERSON MEETUP', title: 'Meet people from ' + space.name + ' in real life', detail: 'A community meetup to continue a good conversation offline. Suggest a place, time, or activity with others.', when: 'Community-organised', people: 'Meet in person', action: 'I’m interested' },
+    { id: 'collab-' + subject, category: 'Collaborations', type: 'SHARED ACTIVITY', title: 'Start something together', detail: 'Find people who want to explore an idea, create a small project, or learn by doing.', when: 'Open invitation', people: 'Find collaborators', action: 'Take part' }
+  ];
+  const discoveryFilters = ['All', 'Conversations', 'Rooms', 'Online events', 'Real-life meetups', 'Challenges', 'Invitations', 'Discoveries', 'Collaborations'];
+  const visibleDiscoveryItems = discoveryFilter === 'All' ? discoveryItems : discoveryItems.filter(item => item.category === discoveryFilter);
 
   const visibleFeed = useMemo(() => {
     const typeByTab = { Questions: 'question', Challenges: 'challenge', Invitations: 'invitation', Discoveries: 'discovery' };
@@ -287,14 +300,19 @@ export default function SubjectSpacePage({ subject }) {
               <div className="space-room-grid">{[...customRooms, ...space.rooms].map((room, index) => <article className="space-room-card" key={room.name}><div className="room-card-top"><span className="room-glyph">{['◉','⌁','✳'][index % 3]}</span><span className={room.status === 'Open now' ? 'room-status is-open' : 'room-status'}><i />{room.status}</span></div><h3>{room.name}</h3><p>{room.detail}</p><div className="room-card-bottom"><span>◉ {room.people} here</span><button onClick={() => setJoinedRooms(old => old.includes(room.name) ? old.filter(x => x !== room.name) : [...old, room.name])}>{joinedRooms.includes(room.name) ? 'Joined ✓' : 'Enter room →'}</button></div></article>)}</div>
             </section>
 
-            <section className="community-section" id="activity">
-              <div className="community-section-heading"><div><p className="space-kicker">THE COMMUNITY</p><h2>What is happening <span>here.</span></h2><p>{selectedTopic ? 'Explore activity connected to ' + selectedTopic + ', or browse the wider community.' : 'Explore conversations, questions, challenges, invitations, and discoveries across this space.'}</p></div><span className="activity-indicator"><i /> BROWSE & PARTICIPATE</span></div>
-              <div className="activity-composer">
-                <div className="composer-avatar">Y</div><div className="composer-content"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={'Bring a thought, question, discovery, or invitation into ' + space.name + '…'} rows={2} /><div className="composer-bottom"><span>Start a conversation or invite others in.</span><button onClick={postPrompt}>Share a thought <span>↗</span></button></div></div>
-              </div>
+            <section className="community-section discovery-section" id="activity">
+              <div className="community-section-heading"><div><p className="space-kicker">FIND YOUR NEXT CONNECTION</p><h2>Explore the <span>conversations.</span></h2><p>One place to discover what people are doing here — online, in rooms, through shared activities, or in real life. Join now, take part, or save something for later.</p></div><span className="activity-indicator"><i /> {visibleDiscoveryItems.length} ACTIVITIES</span></div>
+              <div className="discovery-filters" aria-label="Filter activities">{discoveryFilters.map(filter => <button type="button" key={filter} className={discoveryFilter === filter ? 'active' : ''} onClick={() => setDiscoveryFilter(filter)}>{filter}</button>)}</div>
+              <div className="discovery-list">{visibleDiscoveryItems.map(item => <article className="discovery-item" key={item.id}>
+                <div className="discovery-item-main"><div className="discovery-item-meta"><span className="discovery-type">{item.type}</span><span>{item.when}</span></div><h3>{item.title}</h3><p>{item.detail}</p><div className="discovery-item-foot"><span>{item.people}</span><span>{item.category}</span></div></div>
+                <div className="discovery-item-actions"><button className="discovery-primary-action" onClick={() => { if (item.category === 'Rooms') { setJoinedRooms(old => old.includes(item.title) ? old : [...old, item.title]); setNotice('You selected “' + item.title + '”. Room access will become shared when rooms are connected to Si.'); } else if (item.category === 'Online events') { setGoingEvents(old => old.includes(item.title) ? old : [...old, item.title]); setNotice('You marked “' + item.title + '” to participate. Event registration will be connected to Si.'); } else { setNotice('You selected “' + item.title + '”. Participation will be connected to the shared Si community.'); } }}>{item.action} <span>↗</span></button><button className={'discovery-save-action ' + (savedItems.includes(item.id) ? 'is-saved' : '')} onClick={() => setSavedItems(old => old.includes(item.id) ? old.filter(id => id !== item.id) : [...old, item.id])}>{savedItems.includes(item.id) ? 'Saved ✓' : 'Save for later'}</button></div>
+              </article>)}</div>
+              {visibleDiscoveryItems.length === 0 && <p className="discovery-empty">Nothing in this category yet. Try another filter or start something new.</p>}
               {notice && <p className="space-notice">{notice}</p>}
-              <div className="activity-tabs">{['All activity', 'Questions', 'Challenges', 'Invitations', 'Discoveries'].map(tab => <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}</div>
-              <div className="activity-feed">{visibleFeed.map((item, index) => <article className={'activity-card activity-' + item.tone} key={item.title}><div className="activity-card-top"><div className="activity-author"><span className="activity-avatar">{item.initials}</span><div><strong>{item.author}</strong><small>{item.time} · in {space.name}</small></div></div><span className="activity-type">{item.type}</span></div><h3>{item.title}</h3><p>{item.body}</p><div className="activity-card-footer"><span>◌ {item.replies} responses</span><button onClick={() => setNotice('Conversation preview selected. Replies will be enabled with the community backend.')}>Join the conversation <span>→</span></button></div></article>)}</div>
+              <div className="discovery-composer">
+                <div><p className="space-kicker">ADD TO THE SPACE</p><h3>Have something to start?</h3><p>Share a question, open a conversation, or invite people into an activity.</p></div>
+                <div className="composer-content"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={'Bring a thought, question, discovery, or invitation into ' + space.name + '…'} rows={2} /><div className="composer-bottom"><span>Start a conversation or invite others in.</span><button onClick={postPrompt}>Share a thought <span>↗</span></button></div></div>
+              </div>
             </section>
           </div>
 
