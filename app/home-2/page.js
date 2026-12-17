@@ -76,7 +76,7 @@ export default function HomePageTwo() {
   return (
     <main className="home-two-shell">
       <header className="home-two-header">
-        <Link className="home-two-brand" href="/Si/">Si</Link>
+        <Link className="home-two-brand" href="/">Si</Link>
         <div className="home-two-account">
           <span>{email}</span>
           <button className="home-two-button" onClick={signOut}>Sign out</button>
@@ -95,8 +95,8 @@ export default function HomePageTwo() {
         </div>
 
         <div className="home-two-actions">
-          <Link className="home-two-button home-two-primary" href="/Si/choose/">Switch home page</Link>
-          <Link className="home-two-back" href="/Si/platform/">Return to Home Page 1</Link>
+          <Link className="home-two-button home-two-primary" href="/choose/">Switch home page</Link>
+          <Link className="home-two-back" href="/platform/">Return to Home Page 1</Link>
         </div>
       </section>
     </main>
