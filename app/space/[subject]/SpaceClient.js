@@ -142,19 +142,35 @@ export default function SubjectSpacePage({ subject }) {
             <div className="space-topic-list">{space.topics.map(topic => <span key={topic}>{topic}</span>)}</div>
             <div className="space-intro-actions"><a className="space-primary-action" href="#activity">Explore the conversations <span>↘</span></a><a className="space-secondary-action" href="#rooms">Find a room</a></div>
           </div>
-          <div className="space-presence-panel">
-            <div className="presence-orbit"><span>{space.symbol}</span><i /><b /></div>
-            <p className="presence-overline">A SPACE IN MOTION</p>
-            <strong>Ideas meet people.</strong>
-            <span>Conversations · Rooms · Events · Meetups</span>
-            <div className="presence-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-          </div>
+          <section className="space-members-panel" aria-label="People in this space">
+            <div className="space-members-heading"><span>PEOPLE IN THIS SPACE</span><b>↗</b></div>
+            <p className="space-members-label">MEMBERS HERE</p>
+            <div className="space-members-list">
+              {space.people.map((person, index) => <div className="space-member-row" key={person}>
+                <span className={'space-member-avatar member-tone-' + index}>{person.slice(0, 1)}</span>
+                <span className="space-member-name">{person}</span>
+                <span className="space-member-presence"><i /> In this space</span>
+              </div>)}
+            </div>
+            <h3>Different people. Shared curiosity.</h3>
+            <p className="space-members-caption">These people are here with you — exploring, exchanging, and taking part in the same space.</p>
+          </section>
         </section>
 
         <div className="space-preview-note"><span>i</span><p>This is a design preview with example activity. Real conversations, members, room attendance, and event bookings will appear here once those community features are connected to Si.</p></div>
 
         <div className="community-main-grid">
           <div className="community-primary-column">
+            <section className="community-section events-section" id="events">
+              <div className="community-section-heading"><div><p className="space-kicker">BEYOND THE FEED</p><h2>Things happening <span>together.</span></h2><p>Online sessions, community gatherings, and real-life meetups.</p></div><span className="event-section-tag">ONLINE + IN PERSON</span></div>
+              <div className="space-event-list">{space.events.map(event => <article className="space-event-card" key={event.name}><div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="event-info"><span>{event.kind}</span><h3>{event.name}</h3><p>{event.time}</p></div><button onClick={() => setGoingEvents(old => old.includes(event.name) ? old.filter(x => x !== event.name) : [...old, event.name])}>{goingEvents.includes(event.name) ? 'Interested ✓' : 'View event ↗'}</button></article>)}</div>
+            </section>
+
+            <section className="community-section rooms-section" id="rooms">
+              <div className="community-section-heading"><div><p className="space-kicker">COME TOGETHER</p><h2>Rooms that are <span>open.</span></h2><p>Drop into a live conversation, listening room, game, or shared activity.</p></div><a href="#rooms">Explore rooms ↗</a></div>
+              <div className="space-room-grid">{space.rooms.map((room, index) => <article className="space-room-card" key={room.name}><div className="room-card-top"><span className="room-glyph">{['◉','⌁','✳'][index]}</span><span className={room.status === 'Open now' ? 'room-status is-open' : 'room-status'}><i />{room.status}</span></div><h3>{room.name}</h3><p>{room.detail}</p><div className="room-card-bottom"><span>◉ {room.people} here</span><button onClick={() => setJoinedRooms(old => old.includes(room.name) ? old.filter(x => x !== room.name) : [...old, room.name])}>{joinedRooms.includes(room.name) ? 'Joined ✓' : 'Enter room →'}</button></div></article>)}</div>
+            </section>
+
             <section className="community-section" id="activity">
               <div className="community-section-heading"><div><p className="space-kicker">THE COMMUNITY</p><h2>What is happening <span>here.</span></h2><p>Questions, ideas, invitations, discoveries, and conversations from this space.</p></div><span className="activity-indicator"><i /> ACTIVITY PREVIEW</span></div>
               <div className="activity-composer">
@@ -164,20 +180,17 @@ export default function SubjectSpacePage({ subject }) {
               <div className="activity-tabs">{['All activity', 'Questions', 'Invitations', 'Discoveries'].map(tab => <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}</div>
               <div className="activity-feed">{visibleFeed.map((item, index) => <article className={'activity-card activity-' + item.tone} key={item.title}><div className="activity-card-top"><div className="activity-author"><span className="activity-avatar">{item.initials}</span><div><strong>{item.author}</strong><small>{item.time} · in {space.name}</small></div></div><span className="activity-type">{item.type}</span></div><h3>{item.title}</h3><p>{item.body}</p><div className="activity-card-footer"><span>◌ {item.replies} responses</span><button onClick={() => setNotice('Conversation preview selected. Replies will be enabled with the community backend.')}>Join the conversation <span>→</span></button></div></article>)}</div>
             </section>
-
-            <section className="community-section rooms-section" id="rooms">
-              <div className="community-section-heading"><div><p className="space-kicker">COME TOGETHER</p><h2>Rooms that are <span>open.</span></h2><p>Drop into a live conversation, listening room, game, or shared activity.</p></div><a href="#rooms">Explore rooms ↗</a></div>
-              <div className="space-room-grid">{space.rooms.map((room, index) => <article className="space-room-card" key={room.name}><div className="room-card-top"><span className="room-glyph">{['◉','⌁','✳'][index]}</span><span className={room.status === 'Open now' ? 'room-status is-open' : 'room-status'}><i />{room.status}</span></div><h3>{room.name}</h3><p>{room.detail}</p><div className="room-card-bottom"><span>◉ {room.people} here</span><button onClick={() => setJoinedRooms(old => old.includes(room.name) ? old.filter(x => x !== room.name) : [...old, room.name])}>{joinedRooms.includes(room.name) ? 'Joined ✓' : 'Enter room →'}</button></div></article>)}</div>
-            </section>
-
-            <section className="community-section events-section" id="events">
-              <div className="community-section-heading"><div><p className="space-kicker">BEYOND THE FEED</p><h2>Things happening <span>together.</span></h2><p>Online sessions, community gatherings, and real-life meetups.</p></div><span className="event-section-tag">ONLINE + IN PERSON</span></div>
-              <div className="space-event-list">{space.events.map(event => <article className="space-event-card" key={event.name}><div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="event-info"><span>{event.kind}</span><h3>{event.name}</h3><p>{event.time}</p></div><button onClick={() => setGoingEvents(old => old.includes(event.name) ? old.filter(x => x !== event.name) : [...old, event.name])}>{goingEvents.includes(event.name) ? 'Interested ✓' : 'View event ↗'}</button></article>)}</div>
-            </section>
           </div>
 
           <aside className="community-side-column">
-            <section className="side-panel people-panel"><div className="side-panel-heading"><span>PEOPLE IN THIS SPACE</span><b>↗</b></div><div className="people-stack">{space.people.map((person, i) => <span className={'people-avatar people-avatar-' + i} key={person}>{person[0]}</span>)}</div><h3>Different people. Shared curiosity.</h3><p>Meet people who are exploring, asking, making, and exchanging ideas here.</p><button onClick={() => setNotice('People discovery will be available when member profiles are connected.')}>Discover people <span>→</span></button></section>
+            <section className="side-panel pulse-panel">
+              <div className="side-panel-heading"><span>SPACE PULSE</span><b>✳</b></div>
+              <h3>Things are taking shape.</h3>
+              <p className="pulse-intro">A glimpse of the activity bringing this space to life.</p>
+              <div className="pulse-item"><span className="pulse-icon pulse-icon-one">↗</span><div><strong>Conversations opening</strong><small>Questions and fresh perspectives</small></div><i /></div>
+              <div className="pulse-item"><span className="pulse-icon pulse-icon-two">✳</span><div><strong>People coming together</strong><small>Rooms, teams, and shared sessions</small></div><i /></div>
+              <div className="pulse-item"><span className="pulse-icon pulse-icon-three">⌁</span><div><strong>New things being discovered</strong><small>Ideas, creations, and experiences</small></div><i /></div>
+            </section>
             <section className="side-panel prompt-panel"><div className="side-panel-heading"><span>QUESTIONS TO OPEN A DOOR</span><b>✧</b></div>{space.prompts.map((prompt, i) => <button className="prompt-item" key={prompt} onClick={() => { setDraft(prompt); setNotice('Question added to your composer. Make it yours before sharing.'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>0{i + 1}</span><strong>{prompt}</strong><i>↗</i></button>)}</section>
             <section className="side-panel meetup-panel"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => setNotice('Local meetup discovery and creation will be connected in a later community feature.')}>Explore real-life meetups ↗</button></section>
             <div className="space-guideline"><span>✦</span><p><strong>Make room for every perspective.</strong> Be curious, respectful, and open to a conversation that takes an unexpected direction.</p></div>
