@@ -72,14 +72,14 @@ export default function ChooseHomePage() {
       <p className="intro">Select the Si experience you want to enter.</p>
 
       <div className="home-choice-grid">
-        <button className="home-choice-card" onClick={() => router.push('/Si/platform/')}>
+        <button className="home-choice-card" onClick={() => router.push('/platform/')}>
           <span className="home-choice-number">01</span>
           <span className="home-choice-name">Home Page 1</span>
           <span className="home-choice-description">The existing Si platform and Entity Directory.</span>
           <span className="home-choice-action">Enter Home Page 1 <span aria-hidden="true">→</span></span>
         </button>
 
-        <button className="home-choice-card home-choice-card-secondary" onClick={() => router.push('/Si/home-2/')}>
+        <button className="home-choice-card home-choice-card-secondary" onClick={() => router.push('/home-2/')}>
           <span className="home-choice-number">02</span>
           <span className="home-choice-name">Home Page 2</span>
           <span className="home-choice-description">A separate space for new layouts, ideas and tests.</span>
