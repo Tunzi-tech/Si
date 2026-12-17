@@ -24,7 +24,6 @@ export default function HomePageTwo() {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
-  const [selectedSignals, setSelectedSignals] = useState(['philosophy']);
   const [selectedIntentions, setSelectedIntentions] = useState([]);
   const [search, setSearch] = useState('');
 
@@ -133,25 +132,24 @@ export default function HomePageTwo() {
           <div>
             <p className="signal-eyebrow">FIND YOUR STARTING POINT</p>
             <h2>Things that <span>pull you in.</span></h2>
-            <p className="signal-section-lead">Choose a subject, or several. These are not labels for who you are — just signals of what has your attention right now.</p>
+            <p className="signal-section-lead">Choose a subject to enter. Each one opens a living space to explore, exchange ideas, ask questions, meet people, and discover things happening together.</p>
           </div>
-          <div className="signal-selection-count">{selectedSignals.length.toString().padStart(2, '0')} <span>SELECTED</span></div>
         </div>
 
         <div className="signal-card-grid">
           {visibleSignals.map(signal => (
-            <button
-              type="button"
+            <Link
               key={signal.id}
-              className={'signal-card signal-' + signal.color + (selectedSignals.includes(signal.id) ? ' is-selected' : '')}
-              onClick={() => toggleValue(signal.id, selectedSignals, setSelectedSignals)}
-              aria-pressed={selectedSignals.includes(signal.id)}
+              href={'/space/' + signal.id + '/'}
+              className={'signal-card signal-card-link signal-' + signal.color}
+              aria-label={'Enter the ' + signal.name + ' space'}
             >
-              <span className="signal-card-top"><span className="signal-symbol">{signal.symbol}</span><span className="signal-card-check">{selectedSignals.includes(signal.id) ? '✓' : '+'}</span></span>
+              <span className="signal-card-top"><span className="signal-symbol">{signal.symbol}</span><span className="signal-card-check">↗</span></span>
               <span className="signal-card-title">{signal.name}</span>
               <span className="signal-card-note">{signal.note}</span>
               <span className="signal-card-glow" />
-            </button>
+              <span className="signal-enter-label">ENTER SPACE</span>
+            </Link>
           ))}
           {visibleSignals.length === 0 && <p className="signal-no-results">No exact match yet. Your subject can be something entirely new.</p>}
         </div>
