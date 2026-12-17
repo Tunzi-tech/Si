@@ -83,6 +83,11 @@ export default function SubjectSpacePage({ subject }) {
   const [goingEvents, setGoingEvents] = useState([]);
   const [draft, setDraft] = useState('');
   const [notice, setNotice] = useState('');
+  const [showCreateRoom, setShowCreateRoom] = useState(false);
+  const [roomTitle, setRoomTitle] = useState('');
+  const [roomDescription, setRoomDescription] = useState('');
+  const [roomMode, setRoomMode] = useState('Open room');
+  const [customRooms, setCustomRooms] = useState([]);
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -105,9 +110,17 @@ export default function SubjectSpacePage({ subject }) {
   }, []);
 
   const visibleFeed = useMemo(() => {
-    const typeByTab = { Questions: 'question', Invitations: 'invitation', Discoveries: 'discovery' };
+    const typeByTab = { Questions: 'question', Challenges: 'challenge', Invitations: 'invitation', Discoveries: 'discovery' };
     return activeTab === 'All activity' ? feed : feed.filter(item => item.type.toLowerCase().includes(typeByTab[activeTab]));
   }, [activeTab]);
+
+  function createRoom(event) {
+    event.preventDefault();
+    if (!roomTitle.trim()) { setNotice('Give your room a name first.'); return; }
+    setCustomRooms(old => [{ name: roomTitle.trim(), people: 1, detail: roomDescription.trim() || 'A new space to take part together', status: 'Open now', mode: roomMode }, ...old]);
+    setRoomTitle(''); setRoomDescription(''); setRoomMode('Open room'); setShowCreateRoom(false);
+    setNotice('Your room has been added to this preview. Connecting rooms to the shared Si community is the next step.');
+  }
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
@@ -167,8 +180,9 @@ export default function SubjectSpacePage({ subject }) {
             </section>
 
             <section className="community-section rooms-section" id="rooms">
-              <div className="community-section-heading"><div><p className="space-kicker">COME TOGETHER</p><h2>Rooms that are <span>open.</span></h2><p>Drop into a live conversation, listening room, game, or shared activity.</p></div><a href="#rooms">Explore rooms ↗</a></div>
-              <div className="space-room-grid">{space.rooms.map((room, index) => <article className="space-room-card" key={room.name}><div className="room-card-top"><span className="room-glyph">{['◉','⌁','✳'][index]}</span><span className={room.status === 'Open now' ? 'room-status is-open' : 'room-status'}><i />{room.status}</span></div><h3>{room.name}</h3><p>{room.detail}</p><div className="room-card-bottom"><span>◉ {room.people} here</span><button onClick={() => setJoinedRooms(old => old.includes(room.name) ? old.filter(x => x !== room.name) : [...old, room.name])}>{joinedRooms.includes(room.name) ? 'Joined ✓' : 'Enter room →'}</button></div></article>)}</div>
+              <div className="community-section-heading"><div><p className="space-kicker">COME TOGETHER</p><h2>Rooms that are <span>open.</span></h2><p>Find people to play, talk, create, listen, or work on something together.</p></div><button className="space-create-button" onClick={() => setShowCreateRoom(value => !value)}>{showCreateRoom ? 'Close' : '+ Create a room'}</button></div>
+              {showCreateRoom && <form className="space-create-room-form" onSubmit={createRoom}><div><p className="space-kicker">START SOMETHING</p><h3>Create a room</h3><p>Give people a clear reason to join you.</p></div><label>Room name<input value={roomTitle} onChange={e => setRoomTitle(e.target.value)} placeholder="e.g. Co-op night, open discussion…" maxLength={70} required /></label><label>What will happen?<input value={roomDescription} onChange={e => setRoomDescription(e.target.value)} placeholder="A short description" maxLength={120} /></label><label>Room format<select value={roomMode} onChange={e => setRoomMode(e.target.value)}><option>Open room</option><option>Game session</option><option>Creative workshop</option><option>Discussion</option><option>Listening room</option></select></label><button className="space-create-submit" type="submit">Create room <span>↗</span></button></form>}
+              <div className="space-room-grid">{[...customRooms, ...space.rooms].map((room, index) => <article className="space-room-card" key={room.name}><div className="room-card-top"><span className="room-glyph">{['◉','⌁','✳'][index % 3]}</span><span className={room.status === 'Open now' ? 'room-status is-open' : 'room-status'}><i />{room.status}</span></div><h3>{room.name}</h3><p>{room.detail}</p><div className="room-card-bottom"><span>◉ {room.people} here</span><button onClick={() => setJoinedRooms(old => old.includes(room.name) ? old.filter(x => x !== room.name) : [...old, room.name])}>{joinedRooms.includes(room.name) ? 'Joined ✓' : 'Enter room →'}</button></div></article>)}</div>
             </section>
 
             <section className="community-section" id="activity">
@@ -177,7 +191,7 @@ export default function SubjectSpacePage({ subject }) {
                 <div className="composer-avatar">Y</div><div className="composer-content"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={'Bring a thought, question, discovery, or invitation into ' + space.name + '…'} rows={2} /><div className="composer-bottom"><span>Start a conversation or invite others in.</span><button onClick={postPrompt}>Share a thought <span>↗</span></button></div></div>
               </div>
               {notice && <p className="space-notice">{notice}</p>}
-              <div className="activity-tabs">{['All activity', 'Questions', 'Invitations', 'Discoveries'].map(tab => <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}</div>
+              <div className="activity-tabs">{['All activity', 'Questions', 'Challenges', 'Invitations', 'Discoveries'].map(tab => <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}</div>
               <div className="activity-feed">{visibleFeed.map((item, index) => <article className={'activity-card activity-' + item.tone} key={item.title}><div className="activity-card-top"><div className="activity-author"><span className="activity-avatar">{item.initials}</span><div><strong>{item.author}</strong><small>{item.time} · in {space.name}</small></div></div><span className="activity-type">{item.type}</span></div><h3>{item.title}</h3><p>{item.body}</p><div className="activity-card-footer"><span>◌ {item.replies} responses</span><button onClick={() => setNotice('Conversation preview selected. Replies will be enabled with the community backend.')}>Join the conversation <span>→</span></button></div></article>)}</div>
             </section>
           </div>
@@ -191,6 +205,7 @@ export default function SubjectSpacePage({ subject }) {
               <div className="pulse-item"><span className="pulse-icon pulse-icon-two">✳</span><div><strong>People coming together</strong><small>Rooms, teams, and shared sessions</small></div><i /></div>
               <div className="pulse-item"><span className="pulse-icon pulse-icon-three">⌁</span><div><strong>New things being discovered</strong><small>Ideas, creations, and experiences</small></div><i /></div>
             </section>
+            <section className="side-panel challenge-panel"><div className="side-panel-heading"><span>TAKE PART</span><b>✦</b></div><h3>Challenges & shared ideas</h3><p className="pulse-intro">Small invitations to make, explore, or try something with others.</p><div className="challenge-card"><span>THIS WEEK'S CHALLENGE</span><strong>{space.name === 'Games' ? 'Make a tiny game concept in 30 minutes.' : 'Share one discovery that changed your perspective.'}</strong><small>Join others · Create at your own pace</small><button onClick={() => { setActiveTab('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore challenges ↗</button></div></section>
             <section className="side-panel prompt-panel"><div className="side-panel-heading"><span>QUESTIONS TO OPEN A DOOR</span><b>✧</b></div>{space.prompts.map((prompt, i) => <button className="prompt-item" key={prompt} onClick={() => { setDraft(prompt); setNotice('Question added to your composer. Make it yours before sharing.'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>0{i + 1}</span><strong>{prompt}</strong><i>↗</i></button>)}</section>
             <section className="side-panel meetup-panel"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => setNotice('Local meetup discovery and creation will be connected in a later community feature.')}>Explore real-life meetups ↗</button></section>
             <div className="space-guideline"><span>✦</span><p><strong>Make room for every perspective.</strong> Be curious, respectful, and open to a conversation that takes an unexpected direction.</p></div>
