@@ -127,50 +127,7 @@ export default function HomePageTwo() {
         </div>
       </header>
 
-      <section className="signal-hero" id="discover">
-        <div className="signal-hero-copy">
-          <p className="signal-eyebrow"><span /> A SPACE FOR WHAT DRAWS US IN</p>
-          <h1>What <span>pulls you in?</span></h1>
-          <p className="signal-hero-lead">Start with what attracts your curiosity — an idea, a question, a subject, or something you simply want to experience.</p>
-        </div>
-        <div className="signal-orbit-art" aria-hidden="true">
-          <div className="orbit orbit-outer" />
-          <div className="orbit orbit-middle" />
-          <div className="orbit orbit-inner" />
-          <div className="orbit-core"><span>Si</span></div>
-          <i className="orbit-dot dot-violet" />
-          <i className="orbit-dot dot-cyan" />
-          <i className="orbit-dot dot-orange" />
-          <i className="orbit-dot dot-pink" />
-        </div>
-        <div className="signal-hero-foot"><span>01 — CURIOSITY</span><span>Every connection begins somewhere.</span></div>
-      </section>
-
-      <section className="signal-intentions-section" id="intentions">
-        <div className="signal-section-heading">
-          <div>
-            <p className="signal-eyebrow">CHOOSE YOUR WAY IN</p>
-            <h2>What would you like <span>to do?</span></h2>
-            <p className="signal-section-lead">Choose one or more ways you want to take part. You can explore, exchange, ask, or do something together.</p>
-          </div>
-        </div>
-        <div className="intention-grid">
-          {intentions.map(item => (
-            <button
-              type="button"
-              key={item.id}
-              className={'intention-card' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
-              onClick={() => toggleValue(item.id, selectedIntentions, setSelectedIntentions)}
-              aria-pressed={selectedIntentions.includes(item.id)}
-            >
-              <span className="intention-symbol">{item.symbol}</span>
-              <span className="intention-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
-              <span className="intention-check">{selectedIntentions.includes(item.id) ? '✓' : '+'}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
+      <div className="signal-discovery-layout">
       <section className="signal-section" id="your-signals">
         <div className="signal-section-heading">
           <div>
@@ -200,6 +157,31 @@ export default function HomePageTwo() {
         </div>
         <p className="signal-create-note">Something missing? New subjects and more specific interests can be added as the space grows.</p>
       </section>
+      <section className="signal-intentions-section" id="intentions">
+        <div className="signal-section-heading">
+          <div>
+            <p className="signal-eyebrow">CHOOSE YOUR WAY IN</p>
+            <h2>What would you like <span>to do?</span></h2>
+            <p className="signal-section-lead">Choose one or more ways you want to take part. You can explore, exchange, ask, or do something together.</p>
+          </div>
+        </div>
+        <div className="intention-grid">
+          {intentions.map(item => (
+            <button
+              type="button"
+              key={item.id}
+              className={'intention-card' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
+              onClick={() => toggleValue(item.id, selectedIntentions, setSelectedIntentions)}
+              aria-pressed={selectedIntentions.includes(item.id)}
+            >
+              <span className="intention-symbol">{item.symbol}</span>
+              <span className="intention-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
+              <span className="intention-check">{selectedIntentions.includes(item.id) ? '✓' : '+'}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+      </div>
 
       <section className="signal-next-step">
         <div className="next-step-light" aria-hidden="true" />
