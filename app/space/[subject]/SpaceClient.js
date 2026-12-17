@@ -68,6 +68,7 @@ const spaces = {
 };
 
 const feed = [
+  { type: 'CHALLENGE', author: 'Community prompt', initials: '✦', time: 'This week', title: 'Make something small with someone new.', body: 'Find one person in this space, exchange a playful idea, and turn it into a tiny shared experiment. Keep it simple and show what you discover.', replies: 6, tone: 'pink' },
   { type: 'QUESTION', author: 'Maya', initials: 'M', time: '8 min ago', title: 'Do we discover what we like, or do we learn to like what we discover?', body: 'I keep thinking about how much our environment shapes our taste. Curious how other people see this.', replies: 8, tone: 'violet' },
   { type: 'OPEN INVITATION', author: 'Youssef', initials: 'Y', time: '21 min ago', title: 'I would love to hear different perspectives on this.', body: 'I am opening a small conversation room later today. No preparation needed — just bring a thought or a question.', replies: 4, tone: 'cyan' },
   { type: 'SHARED DISCOVERY', author: 'Lina', initials: 'L', time: '46 min ago', title: 'Something interesting I came across', body: 'This made me look at a familiar subject from a completely different angle. What has changed your perspective recently?', replies: 12, tone: 'pink' }
