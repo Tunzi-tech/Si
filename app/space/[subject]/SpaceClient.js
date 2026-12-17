@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '../../../lib/supabase';
 
@@ -176,7 +176,6 @@ export default function SubjectSpacePage({ subject }) {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
-  const [activeTab, setActiveTab] = useState('All activity');
   const [joinedRooms, setJoinedRooms] = useState([]);
   const [goingEvents, setGoingEvents] = useState([]);
   const [draft, setDraft] = useState('');
@@ -220,11 +219,6 @@ export default function SubjectSpacePage({ subject }) {
   ];
   const discoveryFilters = ['All', 'Conversations', 'Rooms', 'Online events', 'Real-life meetups', 'Challenges', 'Invitations', 'Discoveries', 'Collaborations'];
   const visibleDiscoveryItems = discoveryFilter === 'All' ? discoveryItems : discoveryItems.filter(item => item.category === discoveryFilter);
-
-  const visibleFeed = useMemo(() => {
-    const typeByTab = { Questions: 'question', Challenges: 'challenge', Invitations: 'invitation', Discoveries: 'discovery' };
-    return activeTab === 'All activity' ? feed : feed.filter(item => item.type.toLowerCase().includes(typeByTab[activeTab]));
-  }, [activeTab]);
 
   function createRoom(event) {
     event.preventDefault();
@@ -325,9 +319,9 @@ export default function SubjectSpacePage({ subject }) {
               <div className="pulse-item"><span className="pulse-icon pulse-icon-two">✳</span><div><strong>People coming together</strong><small>Rooms, teams, and shared sessions</small></div><i /></div>
               <div className="pulse-item"><span className="pulse-icon pulse-icon-three">⌁</span><div><strong>New things being discovered</strong><small>Ideas, creations, and experiences</small></div><i /></div>
             </section>
-            <section className="side-panel challenge-panel"><div className="side-panel-heading"><span>TAKE PART</span><b>✦</b></div><h3>Challenges & shared ideas</h3><p className="pulse-intro">Small invitations to make, explore, or try something with others.</p><div className="challenge-card"><span>THIS WEEK'S CHALLENGE</span><strong>{space.name === 'Games' ? 'Make a tiny game concept in 30 minutes.' : 'Share one discovery that changed your perspective.'}</strong><small>Join others · Create at your own pace</small><button onClick={() => { setActiveTab('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore challenges ↗</button></div></section>
+            <section className="side-panel challenge-panel"><div className="side-panel-heading"><span>TAKE PART</span><b>✦</b></div><h3>Challenges & shared ideas</h3><p className="pulse-intro">Small invitations to make, explore, or try something with others.</p><div className="challenge-card"><span>THIS WEEK'S CHALLENGE</span><strong>{space.name === 'Games' ? 'Make a tiny game concept in 30 minutes.' : 'Share one discovery that changed your perspective.'}</strong><small>Join others · Create at your own pace</small><button onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore challenges ↗</button></div></section>
             <section className="side-panel prompt-panel"><div className="side-panel-heading"><span>QUESTIONS TO OPEN A DOOR</span><b>✧</b></div>{space.prompts.map((prompt, i) => <button className="prompt-item" key={prompt} onClick={() => { setDraft(prompt); setNotice('Question added to your composer. Make it yours before sharing.'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>0{i + 1}</span><strong>{prompt}</strong><i>↗</i></button>)}</section>
-            <section className="side-panel meetup-panel"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => setNotice('Local meetup discovery and creation will be connected in a later community feature.')}>Explore real-life meetups ↗</button></section>
+            <section className="side-panel meetup-panel"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore real-life meetups ↗</button></section>
             <div className="space-guideline"><span>✦</span><p><strong>Make room for every perspective.</strong> Be curious, respectful, and open to a conversation that takes an unexpected direction.</p></div>
           </aside>
         </div>
