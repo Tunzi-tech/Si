@@ -1698,3 +1698,58 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .beginning-experience-hub .beginning-example-feed{grid-template-columns:1fr}
   .beginning-experience-hub .beginning-preview-boundary{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Shared primary navigation across Home Page 2 and every subject space */
+.signal-header .signal-nav,.community-header .community-primary-nav{
+  display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.65vw,24px);flex:0 1 auto;min-width:0
+}
+.signal-header .signal-nav a,.community-header .community-primary-nav a{
+  position:relative;display:inline-flex;align-items:center;min-height:42px;color:#9995ad;
+  font-size:.7rem;font-weight:650;text-decoration:none;white-space:nowrap;transition:color .18s ease
+}
+.signal-header .signal-nav a:hover,.community-header .community-primary-nav a:hover,
+.signal-header .signal-nav a.signal-nav-active,.community-header .community-primary-nav a.current{color:#f2edff}
+.signal-header .signal-nav a.signal-nav-active::after,.community-header .community-primary-nav a.current::after{
+  content:"";position:absolute;right:0;bottom:-1px;left:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#7daeff,#b69aff);box-shadow:0 0 12px rgba(126,171,248,.42)
+}
+.community-header .community-primary-nav a.current::after{background:var(--space-accent);box-shadow:0 0 12px var(--space-accent)}
+.signal-discovery-layout,.signal-hub-listing,.signal-direction-empty{scroll-margin-top:96px}
+.community-space [id="space-topics"],.community-space [id="rooms"],.community-space [id="events"]{scroll-margin-top:92px}
+.community-header{position:sticky;top:0}
+.signal-header{position:sticky;top:0;z-index:40}
+.signal-hub-listing{width:min(1180px,calc(100% - 64px));margin:0 auto;padding:56px 0 48px;border-top:1px solid rgba(183,174,211,.1)}
+.signal-hub-listing-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.signal-hub-listing-heading .signal-eyebrow{margin:0 0 10px}
+.signal-hub-listing-heading h2{margin:0;color:#f1edf9;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:520;letter-spacing:-.06em}
+.signal-hub-listing-heading h2 span{color:#b69aff}
+.signal-hub-listing-heading p:not(.signal-eyebrow){max-width:620px;margin:9px 0 0;color:#9291a5;font-size:.78rem;line-height:1.6}
+.signal-hub-listing-tag{flex:none;color:#8f89a5;font-size:.55rem;font-weight:800;letter-spacing:.14em}
+.signal-hub-listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.signal-hub-listing-card{display:flex;min-height:150px;flex-direction:column;padding:17px;border:1px solid rgba(171,165,194,.15);border-radius:13px;background:linear-gradient(145deg,rgba(24,24,42,.82),rgba(13,14,25,.94));text-decoration:none;transition:border-color .18s,transform .18s,background .18s}
+.signal-hub-listing-card:hover{transform:translateY(-2px);border-color:rgba(145,139,224,.48);background:linear-gradient(145deg,rgba(36,34,59,.9),rgba(14,17,30,.96))}
+.signal-hub-listing-card>span{color:#a995df;font-size:.54rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.signal-hub-listing-card h3{margin:11px 0 6px;color:#eeeaf8;font-size:.94rem;letter-spacing:-.02em}
+.signal-hub-listing-card p{margin:0 0 14px;color:#9692a8;font-size:.69rem;line-height:1.55}
+.signal-hub-listing-card>b{display:flex;justify-content:space-between;gap:8px;margin-top:auto;color:#c9bcf3;font-size:.64rem}
+.signal-hub-listing-card>b i{color:#9eafff;font-style:normal}
+.signal-hub-listing-note{margin:12px 0 0;color:#6f6d82;font-size:.62rem}
+@media(max-width:1000px){
+ .signal-header .signal-nav,.community-header .community-primary-nav{gap:10px}
+ .signal-header .signal-nav a,.community-header .community-primary-nav a{font-size:.64rem}
+}
+@media(max-width:760px){
+ .community-header{flex-wrap:wrap;gap:10px;padding:10px 16px}
+ .community-header .community-primary-nav{order:3;width:100%;justify-content:space-between;overflow-x:auto;padding:2px 0}
+ .community-header .community-primary-nav a{min-height:34px;font-size:.66rem}
+ .community-account{margin-left:auto}
+ .signal-hub-listing{width:calc(100% - 36px);padding:43px 0 35px}
+ .signal-hub-listing-grid{grid-template-columns:1fr}
+ .signal-hub-listing-heading{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(max-width:650px){
+ .signal-header .signal-nav{order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto}
+ .signal-header .signal-nav a{min-height:32px;font-size:.63rem}
+ .signal-header .signal-nav a.signal-nav-active::after{bottom:-2px}
+}
