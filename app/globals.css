@@ -1373,15 +1373,3 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .beginning-hero{padding-bottom:125px}
 }
 
-
-/* Public top bar — platform stage and animated chapter title */
-.beginning-nav-chapter{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
-.beginning-nav-chapter .beginning-nav-note{color:#a8acc7;font-size:.57rem;font-weight:800;letter-spacing:.19em;white-space:nowrap}
-.beginning-nav-cycle{width:190px;min-width:190px;height:1.2em;color:#d7c9ff;font-size:.58rem;font-weight:750;letter-spacing:.16em;text-align:center}
-.beginning-nav-cycle .chapter-title-first{color:#c9b7ff}
-.beginning-nav-cycle .chapter-title-next{color:#a7d9ff}
-@media(max-width:650px){
-  .beginning-nav-chapter{align-items:flex-start;gap:4px;text-align:left}
-  .beginning-nav-chapter .beginning-nav-note{font-size:.45rem;letter-spacing:.12em}
-  .beginning-nav-cycle{width:160px;min-width:160px;font-size:.49rem;letter-spacing:.1em;text-align:left}
-}
