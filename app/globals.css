@@ -1182,3 +1182,11 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .space-unified-group a:hover{border-color:rgba(177,168,203,.18);background:rgba(255,255,255,.055)}
 .community-wrap{padding-left:0!important;padding-right:0!important}
 @media(max-width:650px){.space-nav-trigger{padding:8px 9px;font-size:.62rem}.space-unified-dock{top:68px;right:9px;width:min(310px,calc(100vw - 18px));max-height:calc(100vh - 80px)}.community-wrap>.space-breadcrumb,.community-wrap>.space-intro,.community-wrap>.space-topic-explorer,.community-wrap>.space-preview-note{margin-left:0!important;margin-right:0!important}.community-main-grid{margin-right:0!important}}
+
+/* Active chapter marker beside the Si brand */
+.chapter-brand-group{display:flex;align-items:center;gap:15px;min-width:0}
+.active-chapter-mark{display:flex;flex-direction:column;gap:3px;padding-left:12px;border-left:2px solid #9c83e8;white-space:nowrap}
+.active-chapter-mark>span{color:#d9ccff;font-size:.58rem;font-weight:800;letter-spacing:.16em}
+.active-chapter-mark small{color:#8990ad;font-size:.52rem;font-weight:600;letter-spacing:.1em}
+.sidebar-brand-row .chapter-brand-group{gap:14px}
+@media(max-width:600px){.chapter-brand-group{gap:9px}.active-chapter-mark{padding-left:8px}.active-chapter-mark>span{font-size:.5rem}.active-chapter-mark small{font-size:.43rem}}
