@@ -242,8 +242,8 @@ export default function HomePageTwo() {
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#home-discover">Discover</a>
-          <a href="#rooms">Rooms</a>
           <a href="#your-signals">Spaces</a>
+          <a href="#rooms">Rooms</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
           <span>⌕</span>
@@ -256,7 +256,7 @@ export default function HomePageTwo() {
         </div>
         <div className="signal-search-shortcuts" aria-label="Quick links">
           <a href="#your-signals">Subjects <i>↗</i></a>
-          <a href="#your-direction">Your direction <i>↗</i></a>
+          <a href="#your-direction">Causes <i>↗</i></a>
         </div>
         <div className="home-two-account signal-account">
           <button
