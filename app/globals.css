@@ -1559,3 +1559,28 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .signal-picker-group .signal-interest-choice{width:100%}
 .signal-interest-list::-webkit-scrollbar,.signal-interest-picker-list::-webkit-scrollbar{width:5px}
 .signal-interest-list::-webkit-scrollbar-thumb,.signal-interest-picker-list::-webkit-scrollbar-thumb{border-radius:8px;background:rgba(91,157,255,.28)}
+
+
+/* Home Page 2 — reveal interest sub-elements in Your direction */
+.signal-direction-interest-subitems{
+  display:grid;gap:13px;width:min(100%,760px);margin:18px 0 8px;padding:16px 17px;
+  border:1px solid rgba(91,157,255,.2);border-radius:12px;background:rgba(29,69,126,.12);
+  animation:signal-interest-reveal .24s ease both
+}
+.signal-direction-interest-category{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:start;gap:12px}
+.signal-direction-interest-category>span{
+  padding-top:7px;color:#78b5ff;font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase
+}
+.signal-direction-interest-category>div{display:flex;flex-wrap:wrap;gap:7px}
+.signal-direction-interest-category a{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(91,157,255,.22);
+  border-radius:8px;background:rgba(55,125,235,.07);color:#c7dcfa;text-decoration:none;font-size:.68rem;
+  transition:background .18s,border-color .18s,color .18s
+}
+.signal-direction-interest-category a i{color:#78b5ff;font-style:normal}
+.signal-direction-interest-category a:hover{border-color:rgba(91,157,255,.65);background:rgba(55,125,235,.18);color:#fff}
+@keyframes signal-interest-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+  .signal-direction-interest-category{grid-template-columns:1fr;gap:6px}
+  .signal-direction-interest-subitems{padding:13px}
+}
