@@ -251,6 +251,19 @@ export default function SubjectSpacePage({ subject }) {
         <div className="community-account"><span>{email}</span><button onClick={signOut}>Sign out</button></div>
       </header>
 
+              <div className="space-activity-dock">
+          <div className="space-activity-dock-heading">
+            <div><p className="space-activity-sidebar-label">STEP INTO THIS SPACE</p><span>Find a way to take part — online or in the world around you.</span></div>
+            <button type="button" className="space-activity-toggle" aria-expanded={showActivityNav} onClick={() => setShowActivityNav(value => !value)}>{showActivityNav ? 'Hide activities' : 'Explore activities'} <span>{showActivityNav ? '−' : '+'}</span></button>
+          </div>
+          {showActivityNav && <nav className="space-activity-dock-links" aria-label="Explore activities in this space">
+            <button type="button" className="space-activity-nav-link" onClick={() => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })}><span>◉</span><span>Online events</span><i>↗</i></button>
+            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌖</span><span>Real-life meetups</span><i>↗</i></button>
+            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>✳</span><span>Challenges</span><i>↗</i></button>
+            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('All'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌁</span><span>Activities</span><i>↗</i></button>
+          </nav>}
+        </div>
+
       <div className="community-wrap">
         <div className="space-breadcrumb"><Link href="/home-2/">← All subjects</Link><span>/</span><span>{space.name}</span><span className="preview-label">SPACE PREVIEW</span></div>
 
@@ -283,18 +296,7 @@ export default function SubjectSpacePage({ subject }) {
 
         <div className="space-preview-note"><span>i</span><p>This is a design preview with example activity. Real conversations, members, room attendance, and event bookings will appear here once those community features are connected to Si.</p></div>
 
-        <div className="space-activity-dock">
-          <div className="space-activity-dock-heading">
-            <div><p className="space-activity-sidebar-label">STEP INTO THIS SPACE</p><span>Find a way to take part — online or in the world around you.</span></div>
-            <button type="button" className="space-activity-toggle" aria-expanded={showActivityNav} onClick={() => setShowActivityNav(value => !value)}>{showActivityNav ? 'Hide activities' : 'Explore activities'} <span>{showActivityNav ? '−' : '+'}</span></button>
-          </div>
-          {showActivityNav && <nav className="space-activity-dock-links" aria-label="Explore activities in this space">
-            <button type="button" className="space-activity-nav-link" onClick={() => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })}><span>◉</span><span>Online events</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌖</span><span>Real-life meetups</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>✳</span><span>Challenges</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('All'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌁</span><span>Activities</span><i>↗</i></button>
-          </nav>}
-        </div>
+
 
         <div className="community-main-grid">
           <div className="community-primary-column">
