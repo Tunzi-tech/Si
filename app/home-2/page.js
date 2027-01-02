@@ -13,6 +13,68 @@ const signals = [
   { id: 'life', name: 'Life questions', note: 'Experiences, choices, relationships, and everyday life', color: 'gold', symbol: '✧' },
 ];
 
+const interestOptions = [
+  ...signals,
+  ...[
+    ['philosophy','Meaning & purpose','Existence, purpose, and what makes life meaningful'],
+    ['philosophy','Ethics & morality','Values, responsibility, fairness, and right or wrong'],
+    ['philosophy','Identity & self','Who we are, how we change, and how we understand ourselves'],
+    ['philosophy','Ways of thinking','Logic, reasoning, perspectives, and critical thinking'],
+    ['philosophy','Consciousness & mind','Awareness, perception, memory, and the mind'],
+    ['philosophy','Knowledge & truth','Beliefs, evidence, uncertainty, and understanding'],
+    ['philosophy','Society & philosophy','How people live together and shape societies'],
+    ['philosophy','Existential questions','Freedom, choice, time, death, and existence'],
+    ['games','Co-op & multiplayer','Playing and collaborating with other people'],
+    ['games','Indie games','Independent games and original experiences'],
+    ['games','Game design','Mechanics, worlds, systems, and player experience'],
+    ['games','Game development','Building games, tools, and interactive projects'],
+    ['games','Tabletop & board games','Board games, role-playing, and shared play'],
+    ['games','Competitive games','Strategy, competition, and improving skills'],
+    ['games','Game worlds & stories','Characters, narratives, and worldbuilding'],
+    ['colors','Graphic design','Visual communication, layout, and typography'],
+    ['colors','Digital art','Illustration, painting, and digital creation'],
+    ['colors','Photography','Images, composition, light, and visual stories'],
+    ['colors','Architecture & spaces','Buildings, interiors, and environments'],
+    ['colors','Fashion & style','Clothing, expression, materials, and trends'],
+    ['colors','Animation & motion','Moving images, motion design, and visual effects'],
+    ['colors','3D & virtual worlds','3D art, modelling, and immersive spaces'],
+    ['science','Physics','Matter, energy, forces, and the universe'],
+    ['science','Biology & living systems','Life, organisms, cells, and ecosystems'],
+    ['science','Chemistry','Elements, reactions, and materials'],
+    ['science','Astronomy & space','Planets, stars, galaxies, and space exploration'],
+    ['science','Mathematics','Numbers, structures, patterns, and problem solving'],
+    ['science','Technology & engineering','Tools, inventions, machines, and systems'],
+    ['science','Earth & environment','Climate, geology, nature, and sustainability'],
+    ['science','Neuroscience','The brain, nervous system, and behaviour'],
+    ['science','Scientific discovery','Research, experiments, and new questions'],
+    ['music','Music discovery','Finding artists, genres, and sounds'],
+    ['music','Music creation','Writing, composing, and producing music'],
+    ['music','Instruments','Learning, playing, and discussing instruments'],
+    ['music','Electronic music','Synthesis, electronic sounds, and production'],
+    ['music','Live music','Concerts, performances, and music gatherings'],
+    ['music','Sound design','Audio experiences, effects, and soundscapes'],
+    ['music','Music theory','Rhythm, harmony, melody, and structure'],
+    ['life','Personal growth','Learning, change, habits, and development'],
+    ['life','Relationships','Friendship, family, connection, and communication'],
+    ['life','Daily life','Routines, experiences, and everyday discoveries'],
+    ['life','Work & careers','Work life, professions, and career paths'],
+    ['life','Education & learning','Learning methods, knowledge, and teaching'],
+    ['life','Culture & traditions','Cultural experiences, customs, and heritage'],
+    ['life','Travel & places','Places, journeys, and local discoveries'],
+    ['life','Health & wellbeing','Wellbeing, balance, movement, and self-care'],
+    ['life','Food & cooking','Food culture, recipes, and cooking'],
+    ['life','Nature & outdoor life','Animals, plants, landscapes, and outdoor activities'],
+    ['life','Community & society','Communities, social questions, and collective life'],
+  ].map(([space, name, note]) => ({
+    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    space,
+    name,
+    note,
+    color: signals.find(signal => signal.id === space).color,
+    symbol: signals.find(signal => signal.id === space).symbol,
+  })),
+];
+
 const intentions = [
   { id: 'discuss', title: 'Discuss an idea', description: 'Exchange thoughts and perspectives', symbol: '↗' },
   { id: 'ask', title: 'Ask a question', description: 'Find people who may think about it too', symbol: '?' },
@@ -167,8 +229,8 @@ export default function HomePageTwo() {
         </div>
         <p className="signal-sidebar-caption">Choose where to go</p>
         <nav className="signal-interest-list">
-          {signals.filter(signal => selectedInterests.includes(signal.id)).map(signal => (
-            <Link key={signal.id} href={'/space/' + signal.id + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
+          {interestOptions.filter(interest => selectedInterests.includes(interest.id)).map(signal => (
+            <Link key={signal.id} href={'/space/' + (signal.space || signal.id) + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
               <span>{signal.symbol}</span>
               <span>{signal.name}</span>
               <i>↗</i>
@@ -197,14 +259,14 @@ export default function HomePageTwo() {
               <input value={interestSearch} onChange={event => setInterestSearch(event.target.value)} placeholder="Find an interest..." autoFocus />
             </label>
             <div className="signal-interest-picker-list">
-              {signals.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).map(signal => (
+              {interestOptions.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).map(signal => (
                 <button type="button" key={signal.id} onClick={() => toggleInterest(signal.id)} className={'signal-interest-choice signal-interest-' + signal.color + (selectedInterests.includes(signal.id) ? ' is-selected' : '')} aria-pressed={selectedInterests.includes(signal.id)}>
                   <span className="signal-interest-choice-symbol">{signal.symbol}</span>
                   <span><b>{signal.name}</b><small>{signal.note}</small></span>
                   <i>{selectedInterests.includes(signal.id) ? '✓' : '+'}</i>
                 </button>
               ))}
-              {signals.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).length === 0 && <p className="signal-interest-no-match">No interests match that search yet.</p>}
+              {interestOptions.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).length === 0 && <p className="signal-interest-no-match">No interests match that search yet.</p>}
             </div>
             <div className="signal-interest-picker-footer">
               <span>{selectedInterests.length} selected</span>
