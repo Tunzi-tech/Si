@@ -8,6 +8,13 @@ const chapterSignals = [
   { number: '04', title: 'Possibilities taking shape', detail: 'Projects, initiatives, collaborations, and opportunities grow from what people do together.', color: 'pink' },
 ];
 
+const movingExamples = [
+  { type: 'CONVERSATION', symbol: '◉', color: 'violet', title: 'Does progress always mean moving forward?', detail: 'A question opening a discussion about progress, society, and the choices we make.', space: 'Philosophy', href: '/space/philosophy/', movement: 'Discussion growing' },
+  { type: 'LOOKING FOR PLAYERS', symbol: '✳', color: 'orange', title: 'A co-op evening for curious players', detail: 'A small group is forming to explore cooperative games and try something new.', space: 'Games', href: '/space/games/', movement: 'People joining' },
+  { type: 'IDEA TAKING SHAPE', symbol: '⌁', color: 'cyan', title: 'Build a simple weather station together', detail: 'An early science project looking for curious minds to research, test, and learn.', space: 'Science & discovery', href: '/space/science/', movement: 'Project forming' },
+  { type: 'CREATIVE EXCHANGE', symbol: '♫', color: 'blue', title: 'Sounds that remind us of a place', detail: 'Share recordings, music, and memories connected to places around the world.', space: 'Music & sound', href: '/space/music/', movement: 'New contributions' },
+];
+
 const exploreSpaces = [
   { slug: 'philosophy', number: '01', name: 'Philosophy', symbol: '◉', color: 'violet', line: 'Explore meaning, identity, ethics, society, and the ways we think.', tags: 'Questions · Perspectives · Conversations' },
   { slug: 'games', number: '02', name: 'Games', symbol: '✳', color: 'orange', line: 'Find players, start a game, take on challenges, or build playful worlds.', tags: 'Co-op · Game design · Challenges' },
@@ -31,6 +38,28 @@ export default function Home() {
 
       <section className="beginning-hero">
         <div className="beginning-sky" aria-hidden="true"><span className="beginning-sun" /><span className="beginning-orbit orbit-one" /><span className="beginning-orbit orbit-two" /><span className="beginning-island island-one" /><span className="beginning-island island-two" /><span className="beginning-island island-three" /></div>
+      <section className="beginning-motion" id="in-motion">
+        <div className="beginning-motion-heading">
+          <div>
+            <p className="beginning-kicker"><span /> THE PLATFORM IN MOTION</p>
+            <h2>Things are <em>moving.</em></h2>
+            <p>Explore the conversations, people, and ideas that can bring a space to life.</p>
+          </div>
+          <span className="beginning-motion-live"><i /> EXAMPLE ACTIVITY</span>
+        </div>
+        <div className="beginning-motion-grid">
+          {movingExamples.map(item => (
+            <Link href={item.href} className={'beginning-motion-card ' + item.color} key={item.title}>
+              <div className="beginning-motion-card-top"><span>{item.type}</span><b>{item.symbol}</b></div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              <div className="beginning-motion-card-bottom"><span>{item.space}</span><span className="beginning-motion-status"><i />{item.movement}</span></div>
+            </Link>
+          ))}
+        </div>
+        <p className="beginning-motion-note">These are sample activities showing the kinds of movement members can create. They are examples, not live member posts yet.</p>
+      </section>
+
       <section className="beginning-spaces beginning-spaces-inside" id="spaces">
         <div className="beginning-spaces-heading">
           <div>
