@@ -1286,7 +1286,7 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   border-color:rgba(174,139,255,.48);background:rgba(92,67,137,.2);color:#f3edff
 }
 .signal-action-option.is-selected>i{color:#d8c4ff}
-.signal-interest-sidebar{top:136px}
+.signal-interest-sidebar{top:78px}
 @media(max-width:850px){
   .signal-action-subnav{margin-left:184px;gap:12px;padding-right:14px;padding-left:14px}
   .signal-action-label{display:none}
