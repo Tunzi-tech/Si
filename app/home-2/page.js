@@ -153,7 +153,7 @@ export default function HomePageTwo() {
     const updateTime = () => setLiveTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
     updateTime();
     const clock = window.setInterval(updateTime, 1000);
-    const transition = window.setInterval(() => setShowLiveTime(current => !current), 6500);
+    const transition = window.setInterval(() => setShowLiveTime(current => !current), 12000);
     return () => { window.clearInterval(clock); window.clearInterval(transition); };
   }, []);
 
