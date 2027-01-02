@@ -219,8 +219,8 @@ export default function HomePageTwo() {
         </div>
       </header>
 
-      <nav className="signal-action-subnav" aria-label="What would you like to do?">
-        <span className="signal-action-label">WHAT WOULD YOU LIKE TO DO?</span>
+      <nav className="signal-action-subnav" aria-label="To do today">
+        <span className="signal-action-label">TO DO TODAY</span>
         <div className="signal-action-options">
           {intentions.map(item => (
             <button
@@ -236,6 +236,11 @@ export default function HomePageTwo() {
               <i>{selectedIntentions.includes(item.id) ? '✓' : '+'}</i>
             </button>
           ))}
+        </div>
+        <div className="signal-go-to">
+          <span>GO TO</span>
+          <a href="#your-signals">Discover <i>↗</i></a>
+          <a href="#your-direction">Your direction <i>↗</i></a>
         </div>
       </nav>
 
