@@ -1191,11 +1191,23 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .sidebar-brand-row .chapter-brand-group{gap:14px}
 @media(max-width:600px){.chapter-brand-group{gap:9px}.active-chapter-mark{padding-left:8px}.active-chapter-mark>span{font-size:.5rem}.active-chapter-mark small{font-size:.43rem}}
 
-/* Chapter I title transition: First Wave fades into The New Beginning */
-.chapter-title-stage{position:relative;display:block;min-width:118px;height:1.25em;overflow:hidden}
+/* Chapter I title transition: a complete, repeating 16-second cycle */
+.chapter-title-stage{position:relative;display:block;min-width:150px;height:1.25em;overflow:hidden}
 .chapter-title-stage>span{position:absolute;left:0;top:0;display:block;white-space:nowrap}
-.chapter-title-first{animation:chapter-wave-out 3.2s ease forwards}
-.chapter-title-next{opacity:0;animation:chapter-beginning-in 3.2s ease forwards}
-@keyframes chapter-wave-out{0%,48%{opacity:1;transform:translateY(0)}68%,100%{opacity:0;transform:translateY(-7px)}}
-@keyframes chapter-beginning-in{0%,55%{opacity:0;transform:translateY(8px)}78%,100%{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.chapter-title-first{display:none;animation:none}.chapter-title-next{opacity:1;animation:none}}
+.chapter-title-first{animation:chapter-wave-cycle 16s ease-in-out infinite}
+.chapter-title-next{opacity:0;animation:chapter-beginning-cycle 16s ease-in-out infinite}
+@keyframes chapter-wave-cycle{
+  0%,12%{opacity:1;transform:translateY(0)}
+  20%,72%{opacity:0;transform:translateY(-7px)}
+  82%{opacity:1;transform:translateY(0)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes chapter-beginning-cycle{
+  0%,20%{opacity:0;transform:translateY(8px)}
+  30%,65%{opacity:1;transform:translateY(0)}
+  73%,100%{opacity:0;transform:translateY(-7px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-title-first{display:block;opacity:1;animation:none}
+  .chapter-title-next{display:none;opacity:0;animation:none}
+}
