@@ -1467,3 +1467,23 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .beginning-preview-boundary>a{display:flex;align-items:center;gap:12px;flex:none;color:#e0d5ff;text-decoration:none;font-size:.68rem;font-weight:700}
 .beginning-preview-boundary>a b{font-size:.9rem}
 @media(max-width:760px){.beginning-experience-shell{margin-top:19px}.beginning-experience-wall{padding:13px}.beginning-preview-content{grid-template-columns:1fr;gap:17px;padding:17px}.beginning-preview-choices{padding:14px 0 0;border-left:0;border-top:1px solid rgba(166,177,220,.13)}.beginning-preview-boundary{align-items:flex-start;flex-direction:column;gap:7px}.beginning-preview-boundary>a{margin-top:3px}}
+
+
+/* Home Page 2 — reveal interests from Your direction */
+.signal-direction-interest-toggle{
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:11px;min-height:43px;margin-top:22px;padding:0 16px;
+  border:1px solid rgba(182,154,255,.34);border-radius:10px;background:rgba(145,112,255,.08);
+  color:#d8cafa;font:inherit;font-size:.76rem;font-weight:650;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease
+}
+.signal-direction-interest-toggle>span{color:#b69aff;font-size:1.05rem}
+.signal-direction-interest-toggle>i{margin-left:12px;color:#a99acb;font-size:1rem;font-style:normal}
+.signal-direction-interest-toggle:hover,.signal-direction-interest-toggle.is-active{
+  border-color:rgba(182,154,255,.68);background:rgba(145,112,255,.18);color:#fff
+}
+.signal-direction-interest-toggle:active{transform:translateY(1px)}
+.signal-sidebar-empty{margin:12px 8px;color:#8e899f;font-size:.68rem;line-height:1.5}
+.signal-interest-sidebar:not(:has(.signal-interest-list)){ }
+@media(max-width:650px){
+  .signal-direction-interest-toggle{min-height:40px;margin-top:18px;padding:0 12px;font-size:.7rem}
+}
