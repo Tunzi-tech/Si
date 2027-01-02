@@ -303,7 +303,14 @@ export default function HomePageTwo() {
         </div>
       </nav>
 
-      <aside className="signal-interest-sidebar" id="your-interests-sidebar" aria-label="Your interests">
+      <aside className="signal-interest-sidebar" id="your-interests-sidebar" aria-label="Explore spaces and your interests">
+        <section className="signal-sidebar-invitation">
+          <p>START SOMEWHERE</p>
+          <h2>Something here<br /><em>might pull you in.</em></h2>
+          <span>Explore spaces shaped by subjects, questions, and things people want to do together.</span>
+          <a href="#your-signals">Explore spaces <i>↗</i></a>
+        </section>
+        <div className="signal-sidebar-divider" />
         <div className="signal-sidebar-heading">
           <span className="signal-sidebar-orbit">◉</span>
           <span>YOUR INTERESTS</span>
