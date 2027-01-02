@@ -61,6 +61,42 @@ export default function Home() {
             <p>Continue into Si to connect with people and take part in shared activities.</p>
             <span className="beginning-welcome-action">Member entry <i>↗</i></span>
           </Link>
+          <Link href="/space/philosophy/" className="beginning-welcome-card welcome-explore">
+            <span className="beginning-welcome-step">START WITH A QUESTION</span>
+            <b>Bring an idea to discuss</b>
+            <p>Follow a question, exchange perspectives, and let a conversation begin.</p>
+            <span className="beginning-welcome-action">Find a discussion <i>↗</i></span>
+          </Link>
+          <Link href="/space/life/" className="beginning-welcome-card welcome-new">
+            <span className="beginning-welcome-step">SHARE AN EXPERIENCE</span>
+            <b>Make room for your story</b>
+            <p>Share something you have experienced, learned, noticed, or wondered about.</p>
+            <span className="beginning-welcome-action">Explore life questions <i>↗</i></span>
+          </Link>
+          <Link href="/login/" className="beginning-welcome-card welcome-member">
+            <span className="beginning-welcome-step">CONNECT WITH PEOPLE</span>
+            <b>Find people with shared interests</b>
+            <p>Meet others who are exploring a subject, looking for collaborators, or asking similar questions.</p>
+            <span className="beginning-welcome-action">Find your connections <i>↗</i></span>
+          </Link>
+          <Link href="/login/" className="beginning-welcome-card welcome-explore">
+            <span className="beginning-welcome-step">TAKE PART</span>
+            <b>Join an activity or challenge</b>
+            <p>Take part in a room, an online event, a meetup, or something people are doing together.</p>
+            <span className="beginning-welcome-action">See ways to participate <i>↗</i></span>
+          </Link>
+          <Link href="/login/" className="beginning-welcome-card welcome-new">
+            <span className="beginning-welcome-step">MAKE SOMETHING HAPPEN</span>
+            <b>Start a project or initiative</b>
+            <p>Bring people around an idea and turn a shared intention into something real.</p>
+            <span className="beginning-welcome-action">Start creating <i>↗</i></span>
+          </Link>
+          <Link href="/login/" className="beginning-welcome-card welcome-member">
+            <span className="beginning-welcome-step">CONTRIBUTE</span>
+            <b>Offer help, knowledge, or skills</b>
+            <p>Support a project, answer a question, share what you know, or help someone move forward.</p>
+            <span className="beginning-welcome-action">Find where you can help <i>↗</i></span>
+          </Link>
         </div>
         <div className="beginning-welcome-quick">
           <span>ALREADY KNOW WHERE YOU WANT TO GO?</span>
