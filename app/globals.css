@@ -1191,11 +1191,11 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .sidebar-brand-row .chapter-brand-group{gap:14px}
 @media(max-width:600px){.chapter-brand-group{gap:9px}.active-chapter-mark{padding-left:8px}.active-chapter-mark>span{font-size:.5rem}.active-chapter-mark small{font-size:.43rem}}
 
-/* Chapter I title transition: a slow, repeating 90-second cycle */
+/* Chapter I title transition: a slow, repeating 110-second cycle */
 .chapter-title-stage{position:relative;display:block;min-width:150px;height:1.25em;overflow:hidden}
 .chapter-title-stage>span{position:absolute;left:0;top:0;display:block;white-space:nowrap}
-.chapter-title-first{animation:chapter-wave-cycle 90s ease-in-out infinite}
-.chapter-title-next{opacity:0;animation:chapter-beginning-cycle 90s ease-in-out infinite}
+.chapter-title-first{animation:chapter-wave-cycle 110s ease-in-out infinite}
+.chapter-title-next{opacity:0;animation:chapter-beginning-cycle 110s ease-in-out infinite}
 @keyframes chapter-wave-cycle{
   0%,15%{opacity:1;transform:translateY(0)}
   22%,77%{opacity:0;transform:translateY(-7px)}
