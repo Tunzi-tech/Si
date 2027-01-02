@@ -1546,3 +1546,16 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 /* Seae wordmark accent on Home Page 2 */
 .home-two-shell .brand-blue-a,
 .home-choice-page .brand-blue-a{color:#55aaff;}
+
+
+/* Home Page 2 — grouped interest categories */
+.signal-interest-list{overflow-y:auto;min-height:0;padding-right:3px}
+.signal-interest-group,.signal-picker-group{display:grid;gap:5px;margin:0 0 14px}
+.signal-interest-group>h3,.signal-picker-group>h3{
+  margin:7px 9px 3px;color:#78b5ff;font-size:.56rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase
+}
+.signal-picker-group{margin-bottom:18px}
+.signal-picker-group>h3{margin:5px 2px 8px;font-size:.62rem}
+.signal-picker-group .signal-interest-choice{width:100%}
+.signal-interest-list::-webkit-scrollbar,.signal-interest-picker-list::-webkit-scrollbar{width:5px}
+.signal-interest-list::-webkit-scrollbar-thumb,.signal-interest-picker-list::-webkit-scrollbar-thumb{border-radius:8px;background:rgba(91,157,255,.28)}
