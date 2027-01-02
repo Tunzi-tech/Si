@@ -189,8 +189,7 @@ export default function SubjectSpacePage({ subject }) {
   const [discoveryFilter, setDiscoveryFilter] = useState('All');
   const [savedItems, setSavedItems] = useState([]);
   const [participatingItems, setParticipatingItems] = useState([]);
-  const [showActivityNav, setShowActivityNav] = useState(true);
-  const [showPageNav, setShowPageNav] = useState(true);
+  const [showSpaceNav, setShowSpaceNav] = useState(false);
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -249,40 +248,28 @@ export default function SubjectSpacePage({ subject }) {
       <header className="community-header">
         <Link className="community-brand" href="/home-2/">Si<span>.</span></Link>
         <nav aria-label="Space navigation"><Link href="/home-2/">Discover</Link><a className="current" href="#activity">Community</a><a href="#rooms">Rooms</a><a href="#events">Events</a></nav>
+        <button type="button" className="space-nav-trigger" aria-expanded={showSpaceNav} onClick={() => setShowSpaceNav(value => !value)}>{showSpaceNav ? "Close menu" : "Explore space"} <span>{showSpaceNav ? "×" : "☰"}</span></button>
         <div className="community-account"><span>{email}</span><button onClick={signOut}>Sign out</button></div>
       </header>
 
-              <div className="space-activity-dock">
-          <div className="space-activity-dock-heading">
-            <div><p className="space-activity-sidebar-label">STEP INTO THIS SPACE</p><span>Find a way to take part — online or in the world around you.</span></div>
-            <button type="button" className="space-activity-toggle" aria-expanded={showActivityNav} onClick={() => setShowActivityNav(value => !value)}>{showActivityNav ? 'Hide activities' : 'Explore activities'} <span>{showActivityNav ? '−' : '+'}</span></button>
-          </div>
-          {showActivityNav && <nav className="space-activity-dock-links" aria-label="Explore activities in this space">
-            <button type="button" className="space-activity-nav-link" onClick={() => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })}><span>◉</span><span>Online events</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌖</span><span>Real-life meetups</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>✳</span><span>Challenges</span><i>↗</i></button>
-            <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('All'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌁</span><span>Activities</span><i>↗</i></button>
-          </nav>}
+      {showSpaceNav && <aside className="space-unified-dock" aria-label="Explore this space">
+        <div className="space-unified-heading"><p className="space-unified-kicker">EXPLORE THIS SPACE</p><h2>Find your way in.</h2><p>Jump to a section or discover a way to take part.</p></div>
+        <div className="space-unified-group"><span>TAKE PART</span>
+          <a href="#events" onClick={() => setShowSpaceNav(false)}>◉ <b>Online events</b></a>
+          <a href="#activity" onClick={() => { setDiscoveryFilter("Real-life meetups"); setShowSpaceNav(false); }}>⌖ <b>Real-life meetups</b></a>
+          <a href="#activity" onClick={() => { setDiscoveryFilter("Challenges"); setShowSpaceNav(false); }}>✳ <b>Challenges</b></a>
+          <a href="#activity" onClick={() => { setDiscoveryFilter("All"); setShowSpaceNav(false); }}>⌁ <b>Activities & conversations</b></a>
         </div>
-
-      <aside className="space-page-dock" aria-label="Page contents">
-        <div className="space-page-dock-heading">
-          <div><p className="space-page-sidebar-label">ON THIS PAGE</p><span>Jump directly to any part of this space.</span></div>
-          <button type="button" className="space-page-toggle" aria-expanded={showPageNav} onClick={() => setShowPageNav(value => !value)}>{showPageNav ? "Hide map" : "Page map"} <span>{showPageNav ? "−" : "+"}</span></button>
+        <div className="space-unified-group"><span>ON THIS PAGE</span>
+          <a href="#space-overview" onClick={() => setShowSpaceNav(false)}>◈ <b>Overview</b></a>
+          <a href="#space-topics" onClick={() => setShowSpaceNav(false)}>⌘ <b>Explore topics</b></a>
+          <a href="#rooms" onClick={() => setShowSpaceNav(false)}>⌂ <b>Open rooms</b></a>
+          <a href="#space-pulse" onClick={() => setShowSpaceNav(false)}>✧ <b>Space pulse</b></a>
+          <a href="#space-challenges" onClick={() => setShowSpaceNav(false)}>✦ <b>Challenges & shared ideas</b></a>
+          <a href="#space-questions" onClick={() => setShowSpaceNav(false)}>? <b>Questions</b></a>
+          <a href="#space-meetups" onClick={() => setShowSpaceNav(false)}>⌖ <b>Meetups</b></a>
         </div>
-        {showPageNav && <nav className="space-page-dock-links" aria-label="Sections on this page">
-          <a href="#space-overview"><span>◈</span>Overview</a>
-          <a href="#space-topics"><span>⌘</span>Explore topics</a>
-          <a href="#events"><span>◉</span>Events & meetups</a>
-          <a href="#rooms"><span>⌂</span>Open rooms</a>
-          <a href="#activity"><span>⌁</span>Conversations & activities</a>
-          <a href="#space-pulse"><span>✳</span>Space pulse</a>
-          <a href="#space-challenges"><span>✦</span>Challenges</a>
-          <a href="#space-questions"><span>?</span>Questions</a>
-          <a href="#space-meetups"><span>⌖</span>Real-life meetups</a>
-        </nav>}
-      </aside>
-
+      </aside>}
       <div className="community-wrap">
         <div className="space-breadcrumb"><Link href="/home-2/">← All subjects</Link><span>/</span><span>{space.name}</span><span className="preview-label">SPACE PREVIEW</span></div>
 
