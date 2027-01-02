@@ -242,9 +242,7 @@ export default function HomePageTwo() {
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#home-discover">Discover</a>
-          <a href="#your-signals">Subjects</a>
           <a href="#rooms">Rooms</a>
-          <a href="#events">Events</a>
           <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
@@ -255,6 +253,10 @@ export default function HomePageTwo() {
             onChange={event => setSearch(event.target.value)}
             placeholder="Search anything..."
           />
+        </div>
+        <div className="signal-search-shortcuts" aria-label="Quick links">
+          <a href="#your-signals">Subjects <i>↗</i></a>
+          <a href="#events">Events <i>↗</i></a>
         </div>
         <div className="home-two-account signal-account">
           <button
