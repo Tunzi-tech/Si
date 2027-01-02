@@ -96,6 +96,23 @@ const interestOptions = [
     ['life','Collaborate on an idea','Find others and move an idea forward','Things to do'],
     ['life','Meet people nearby','Discover local people and activities','Things to do'],
     ['life','Start a project','Turn an interest into something tangible','Things to do'],
+    ['philosophy','Ethics','Values, responsibility, fairness, and right or wrong','Subjects'],
+    ['life','Psychology','Behaviour, emotion, thought, and the human mind','Subjects'],
+    ['science','Astronomy','Stars, planets, galaxies, and the wider universe','Subjects'],
+    ['games','Game design','Mechanics, worlds, systems, and player experience','Subjects'],
+    ['life','Sports','Movement, games, training, and competition','Activities'],
+    ['life','Writing','Writing, reading, and sharing stories','Activities'],
+    ['science','Research','Investigating questions and developing knowledge','Activities'],
+    ['colors','Creating','Making, building, designing, and experimenting','Activities'],
+    ['life','Social justice','Rights, equality, fairness, and social change','Causes'],
+    ['science','Biology','Living systems, organisms, and life processes','Fields'],
+    ['philosophy','Meaning','Purpose, existence, and what makes life meaningful','Questions'],
+    ['philosophy','Identity','Who we are and how we understand ourselves','Questions'],
+    ['life','Society','How people live together and shape communities','Questions'],
+    ['philosophy','Consciousness','Awareness, perception, and the nature of the mind','Questions'],
+    ['life','Learning','Discovering knowledge and developing skills','Things to do'],
+    ['life','Collaborating','Working with others on shared ideas','Things to do'],
+    ['life','Exploring','Discovering subjects, places, and new experiences','Things to do'],
   ].map(([space, name, note, category]) => ({
     id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     space,
@@ -122,7 +139,7 @@ export default function HomePageTwo() {
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedIntentions, setSelectedIntentions] = useState([]);
-  const [selectedInterests, setSelectedInterests] = useState(() => signals.map(signal => signal.id));
+  const [selectedInterests, setSelectedInterests] = useState(() => interestOptions.filter(interest => interest.category === 'Spaces' || ['Ethics', 'Psychology', 'Astronomy', 'Game design', 'Sports', 'Writing', 'Research', 'Creating', 'Environment', 'Education for all', 'Social justice', 'Technology', 'Art & design', 'Business & entrepreneurship', 'Biology', 'Meaning', 'Identity', 'Society', 'Consciousness', 'Volunteering', 'Learning', 'Collaborating', 'Exploring'].includes(interest.name)).map(interest => interest.id));
   const [interestsInSidebar, setInterestsInSidebar] = useState(false);
   const [interestPickerOpen, setInterestPickerOpen] = useState(false);
   const [interestSearch, setInterestSearch] = useState('');
