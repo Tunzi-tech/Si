@@ -1911,18 +1911,38 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 @media(max-width:650px){.signal-action-label>small{font-size:.46rem;letter-spacing:.1em}}
 
 
-/* Home Page 2 — Your direction: causes and calls */
-.signal-direction-intro{max-width:720px;margin:22px 0 24px}
+/* Home Page 2 — Your direction as a personal inventory */
+.signal-direction-intro{max-width:780px;margin:22px 0 24px}
 .signal-direction-intro h2{margin:0 0 10px;color:#eeeaf8;font-size:clamp(1.55rem,2.8vw,2.35rem);font-weight:520;letter-spacing:-.055em}
 .signal-direction-intro h2 em{color:#b69aff;font-style:normal}
-.signal-direction-intro>p{max-width:650px;margin:0;color:#9691a8;font-size:.88rem;line-height:1.75}
-.signal-direction-actions{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
-.signal-direction-action{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:start;gap:13px;min-height:116px;padding:18px;border:1px solid rgba(169,146,221,.17);border-radius:13px;background:linear-gradient(135deg,rgba(42,34,65,.43),rgba(16,18,29,.55));text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
-.signal-direction-action:hover{transform:translateY(-2px);border-color:rgba(180,151,255,.48);background:linear-gradient(135deg,rgba(65,48,94,.48),rgba(19,21,34,.7))}
-.signal-direction-action-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(176,148,255,.24);border-radius:10px;color:#c3aaff;font-size:1.05rem}
-.signal-direction-action>span:nth-child(2){display:grid;gap:5px}
-.signal-direction-action small{color:#9585bc;font-size:.53rem;font-weight:800;letter-spacing:.14em}
-.signal-direction-action b{color:#eeeaf8;font-size:.94rem;font-weight:600}
-.signal-direction-action i{color:#9892aa;font-size:.72rem;font-style:normal;line-height:1.55}
-.signal-direction-action>strong{color:#aa91e9;font-size:.9rem;font-weight:500}
-@media(max-width:650px){.signal-direction-actions{grid-template-columns:1fr}.signal-direction-action{min-height:100px}}
+.signal-direction-intro>p{max-width:730px;margin:0;color:#9691a8;font-size:.88rem;line-height:1.75}
+.signal-direction-inventory{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-width:1080px}
+.signal-inventory-card{display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:112px;padding:15px;border:1px solid rgba(169,146,221,.17);border-radius:12px;background:linear-gradient(135deg,rgba(42,34,65,.4),rgba(16,18,29,.58));text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.signal-inventory-card:hover{transform:translateY(-2px);border-color:rgba(180,151,255,.48);background:linear-gradient(135deg,rgba(65,48,94,.46),rgba(19,21,34,.72))}
+.signal-inventory-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid rgba(176,148,255,.24);border-radius:9px;color:#c3aaff;font-size:1rem}
+.signal-inventory-copy{display:grid;gap:6px;min-width:0}
+.signal-inventory-copy b{color:#eeeaf8;font-size:.88rem;font-weight:650}
+.signal-inventory-copy small{color:#9892aa;font-size:.66rem;line-height:1.5}
+.signal-inventory-status{display:flex;align-items:center;gap:5px;margin-left:auto;padding-top:3px;color:#a99bc9;font-size:.55rem;white-space:nowrap}
+.signal-inventory-status i{color:#a98bff;font-style:normal}
+.signal-inventory-note{margin:15px 0 22px;color:#7f7a91;font-size:.66rem;line-height:1.6}
+.signal-action-label{position:relative;display:flex;align-items:center;justify-content:flex-start;min-width:220px;min-height:24px;overflow:hidden}
+.signal-action-label .signal-action-question,.signal-action-label .signal-action-clock{display:block;transition:opacity .65s ease,transform .65s ease}
+.signal-action-label .signal-action-question{color:#b8acd6;opacity:1;transform:translateY(0)}
+.signal-action-label .signal-action-clock{position:absolute;left:0;color:#8fc6ff;font-size:.9rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.12em;opacity:0;transform:translateY(9px)}
+.signal-action-label.is-clock .signal-action-question{opacity:0;transform:translateY(-9px)}
+.signal-action-label.is-clock .signal-action-clock{opacity:1;transform:translateY(0)}
+.signal-search-shortcuts{display:flex;align-items:center;gap:clamp(10px,1.5vw,20px);flex:0 0 auto}
+.signal-search-shortcuts a{color:#aaa3c1;font-size:.74rem;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.signal-search-shortcuts a:hover{color:#f0eaff}
+.signal-search-shortcuts i{margin-left:4px;color:#8f7ce0;font-style:normal}
+@media(max-width:1000px){.signal-search-shortcuts{order:5;margin-left:auto}}
+@media(max-width:1000px){.signal-direction-inventory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .signal-direction-inventory{grid-template-columns:1fr}
+  .signal-inventory-card{min-height:90px}
+  .signal-action-label{min-width:0;min-height:22px}
+  .signal-action-label .signal-action-question{font-size:.55rem;letter-spacing:.1em}
+  .signal-search-shortcuts{order:3;margin:0;flex:1;justify-content:flex-end}
+  .signal-search-shortcuts a{font-size:.68rem}
+}
