@@ -8,6 +8,15 @@ const chapterSignals = [
   { number: '04', title: 'Possibilities taking shape', detail: 'Projects, initiatives, collaborations, and opportunities grow from what people do together.', color: 'pink' },
 ];
 
+const exploreSpaces = [
+  { slug: 'philosophy', number: '01', name: 'Philosophy', symbol: '◉', color: 'violet', line: 'Explore meaning, identity, ethics, society, and the ways we think.', tags: 'Questions · Perspectives · Conversations' },
+  { slug: 'games', number: '02', name: 'Games', symbol: '✳', color: 'orange', line: 'Find players, start a game, take on challenges, or build playful worlds.', tags: 'Co-op · Game design · Challenges' },
+  { slug: 'colors', number: '03', name: 'Colors & visual worlds', symbol: '◌', color: 'pink', line: 'Share visual inspiration, explore design, and make things together.', tags: 'Art · Design · Photography' },
+  { slug: 'science', number: '04', name: 'Science & discovery', symbol: '⌁', color: 'cyan', line: 'Follow questions, exchange discoveries, and explore how things work.', tags: 'Nature · Research · Technology' },
+  { slug: 'music', number: '05', name: 'Music & sound', symbol: '♫', color: 'blue', line: 'Listen together, discover sounds, and find creative connections.', tags: 'Listening · Creation · Discovery' },
+  { slug: 'life', number: '06', name: 'Life questions', symbol: '✧', color: 'gold', line: 'Share experiences and think through choices, relationships, and change.', tags: 'Experiences · Growth · Everyday life' },
+];
+
 export default function Home() {
   return (
     <main className="beginning-page">
@@ -38,6 +47,29 @@ export default function Home() {
           </div>)}
         </aside>
         <div className="beginning-bottom-note"><span className="beginning-star">✦</span><div><strong>THE FIRST WAVE</strong><p>A new beginning, a growing community, and a world of possibilities.</p></div><span className="beginning-bottom-line" /><span className="beginning-bottom-status">01 / IN MOTION</span></div>
+      </section>
+
+      <section className="beginning-spaces" id="spaces">
+        <div className="beginning-spaces-heading">
+          <div>
+            <p className="beginning-kicker"><span /> STEP INSIDE</p>
+            <h2>Spaces to <em>explore.</em></h2>
+            <p>Different subjects. Different ways to enter a conversation. Choose a space that catches your curiosity and see where it leads.</p>
+          </div>
+          <span className="beginning-spaces-index">SIX DOORWAYS<br />INTO SI</span>
+        </div>
+        <div className="beginning-spaces-grid">
+          {exploreSpaces.map(space => (
+            <Link href={'/space/' + space.slug + '/'} className={'beginning-space-card ' + space.color} key={space.slug}>
+              <div className="beginning-space-top"><span>{space.number} / SPACE</span><span className="beginning-space-symbol">{space.symbol}</span></div>
+              <h3>{space.name}</h3>
+              <p>{space.line}</p>
+              <span className="beginning-space-tags">{space.tags}</span>
+              <span className="beginning-space-open">Explore space <b>↗</b></span>
+            </Link>
+          ))}
+        </div>
+        <p className="beginning-spaces-footnote">These spaces are starting points, not labels. You can explore more than one, follow a question, or simply see what people are discovering.</p>
       </section>
 
       <ChapterUpdates />
