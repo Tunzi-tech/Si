@@ -146,6 +146,16 @@ export default function HomePageTwo() {
   const [interestsInSidebar, setInterestsInSidebar] = useState(false);
   const [interestPickerOpen, setInterestPickerOpen] = useState(false);
   const [interestSearch, setInterestSearch] = useState('');
+  const [liveTime, setLiveTime] = useState(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
+  const [showLiveTime, setShowLiveTime] = useState(false);
+
+  useEffect(() => {
+    const updateTime = () => setLiveTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
+    updateTime();
+    const clock = window.setInterval(updateTime, 1000);
+    const transition = window.setInterval(() => setShowLiveTime(current => !current), 6500);
+    return () => { window.clearInterval(clock); window.clearInterval(transition); };
+  }, []);
 
   useEffect(() => {
     if (!supabase) {
@@ -257,6 +267,7 @@ export default function HomePageTwo() {
         <div className="signal-search-shortcuts" aria-label="Quick links">
           <a href="#your-signals">Subjects <i>↗</i></a>
           <a href="#your-direction">Causes <i>↗</i></a>
+          <a href="/communities/">Communities <i>↗</i></a>
         </div>
         <div className="home-two-account signal-account">
           <button
@@ -278,7 +289,7 @@ export default function HomePageTwo() {
       </header>
 
       <nav className="signal-action-subnav" aria-label="To do today">
-        <span className="signal-action-label"><span>WHAT WOULD YOU LIKE TO DO?</span><small>WHAT WOULD YOU LIKE TO DO TODAY?</small></span>
+        <span className={"signal-action-label" + (showLiveTime ? " is-clock" : "")} aria-live="polite"><span className="signal-action-question">WHAT WOULD YOU LIKE TO DO TODAY?</span><span className="signal-action-clock" aria-label="Current local time">{liveTime}</span></span>
         <div className="signal-action-options">
           {intentions.map(item => (
             <button
@@ -420,31 +431,29 @@ export default function HomePageTwo() {
         <span className="signal-direction-mark">↗</span>
         <p className="signal-eyebrow">YOUR DIRECTION</p>
         <div className="signal-direction-intro">
-          <h2>Choose what you want to <em>move forward.</em></h2>
-          <p>Discover a cause that matters to you, help one grow, or make a call that brings people together around something that needs to happen.</p>
+          <h2>A place for what you want to <em>keep close.</em></h2>
+          <p>Collect the parts of Si that matter to you. Subjects to explore, communities to belong to, people to meet, causes to follow, and opportunities to return to. Your direction becomes your personal inventory across the platform.</p>
         </div>
-        <div className="signal-direction-actions">
-          <Link href="/directory/" className="signal-direction-action">
-            <span className="signal-direction-action-icon">◎</span>
-            <span><small>DISCOVER</small><b>Explore a cause</b><i>Find a cause that interests you and see what is taking shape.</i></span>
-            <strong>↗</strong>
-          </Link>
-          <Link href="/directory/" className="signal-direction-action">
-            <span className="signal-direction-action-icon">✳</span>
-            <span><small>START SOMETHING</small><b>Launch a cause</b><i>Bring an issue or purpose into Si and invite others to take part.</i></span>
-            <strong>↗</strong>
-          </Link>
-          <Link href="/directory/" className="signal-direction-action">
-            <span className="signal-direction-action-icon">↗</span>
-            <span><small>MAKE AN INVITATION</small><b>Make a call</b><i>Ask people to contribute, collaborate, support, or join an effort.</i></span>
-            <strong>↗</strong>
-          </Link>
-          <Link href="#events" className="signal-direction-action">
-            <span className="signal-direction-action-icon">⌕</span>
-            <span><small>FIND YOUR PLACE</small><b>Find a call</b><i>Explore invitations and activities you may want to respond to.</i></span>
-            <strong>↗</strong>
-          </Link>
+        <div className="signal-direction-inventory">
+          {[
+            { name: 'Causes', icon: '◎', detail: 'Causes you care about and want to follow', href: '/directory/' },
+            { name: 'Calls', icon: '↗', detail: 'Invitations, requests, and opportunities to respond to', href: '/directory/' },
+            { name: 'Subjects', icon: '⌕', detail: 'Subjects you want to explore or participate in', href: '#your-signals', count: subjectMemberships.length },
+            { name: 'Spaces', icon: '◉', detail: 'Spaces you want to keep within reach', href: '#your-signals' },
+            { name: 'Communities', icon: '✳', detail: 'Communities you want to be part of', href: '/communities/' },
+            { name: 'People', icon: '◌', detail: 'People you want to connect with', href: '/directory/' },
+            { name: 'Organizations', icon: '▤', detail: 'Organizations whose work you want to follow', href: '/directory/' },
+            { name: 'Projects', icon: '⌘', detail: 'Projects you may want to support or contribute to', href: '/directory/' },
+            { name: 'Activities & events', icon: '▷', detail: 'Things happening that you may want to take part in', href: '#events' },
+          ].map(item => (
+            <Link href={item.href} className="signal-inventory-card" key={item.name}>
+              <span className="signal-inventory-icon">{item.icon}</span>
+              <span className="signal-inventory-copy"><b>{item.name}</b><small>{item.detail}</small></span>
+              <span className="signal-inventory-status">{item.count ? item.count + ' saved / joined' : 'Explore'} <i>↗</i></span>
+            </Link>
+          ))}
         </div>
+        <p className="signal-inventory-note">Your inventory can grow as you discover more of Si. Start with one thing that matters to you.</p>
         <button
           type="button"
           className={'signal-direction-interest-toggle' + (interestsInSidebar ? ' is-active' : '')}
