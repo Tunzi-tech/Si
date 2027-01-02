@@ -1235,7 +1235,7 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .signal-sidebar-foot{margin-top:auto;padding:15px 9px 2px;border-top:1px solid rgba(183,174,211,.1);color:#656276;font-size:.52rem;font-weight:700;letter-spacing:.13em}
 .signal-discovery-layout{margin-left:224px}
 .signal-discovery-layout .signal-section{width:calc(100% - 64px);max-width:1180px}
-.signal-direction-empty{position:relative;min-height:350px;margin:0 0 55px 224px;padding:48px clamp(28px,5vw,76px);overflow:hidden;border-top:1px solid rgba(183,174,211,.1);border-bottom:1px solid rgba(183,174,211,.08);background:linear-gradient(110deg,rgba(22,19,35,.25),rgba(8,9,16,.08))}
+.signal-direction-empty{position:relative;min-height:350px;margin:0 0 55px 0;padding:48px clamp(28px,5vw,76px);overflow:hidden;border-top:1px solid rgba(183,174,211,.1);border-bottom:1px solid rgba(183,174,211,.08);background:linear-gradient(110deg,rgba(22,19,35,.25),rgba(8,9,16,.08))}
 .signal-direction-empty .signal-eyebrow{margin:0;color:#817b99}
 .signal-direction-mark{position:absolute;top:39px;right:clamp(28px,5vw,76px);color:rgba(182,154,255,.38);font-size:1.2rem}
 .signal-direction-line{position:absolute;right:8%;bottom:24%;left:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(174,139,255,.13),transparent)}
@@ -1243,7 +1243,7 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .signal-interest-sidebar{width:184px;padding-right:9px;padding-left:9px}
   .signal-discovery-layout{margin-left:184px}
   .signal-discovery-layout .signal-section{width:calc(100% - 36px)}
-  .signal-direction-empty{margin-left:184px}
+  .signal-direction-empty{margin-left:0}
 }
 @media(max-width:650px){
   .signal-interest-sidebar{top:118px;width:58px;padding:18px 5px 12px}
@@ -1255,5 +1255,10 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .signal-interest-link>span:nth-child(2),.signal-interest-link i{display:none}
   .signal-discovery-layout{margin-left:58px}
   .signal-discovery-layout .signal-section{width:calc(100% - 26px);padding-top:48px}
-  .signal-direction-empty{min-height:290px;margin-left:58px;padding:35px 20px}
+  .signal-direction-empty{min-height:290px;margin-left:0;padding:35px 20px}
 }
+
+
+.signal-next-step{width:calc(100% - 224px);margin-left:224px}
+@media(max-width:850px){.signal-next-step{width:calc(100% - 184px);margin-left:184px}}
+@media(max-width:650px){.signal-next-step{width:calc(100% - 58px);margin-left:58px}}
