@@ -26,6 +26,9 @@ export default function HomePageTwo() {
   const [email, setEmail] = useState('');
   const [search, setSearch] = useState('');
   const [selectedIntentions, setSelectedIntentions] = useState([]);
+  const [selectedInterests, setSelectedInterests] = useState(() => signals.map(signal => signal.id));
+  const [interestPickerOpen, setInterestPickerOpen] = useState(false);
+  const [interestSearch, setInterestSearch] = useState('');
 
   useEffect(() => {
     if (!supabase) {
@@ -75,6 +78,12 @@ export default function HomePageTwo() {
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
     window.location.replace('/Si/');
+  }
+
+  function toggleInterest(id) {
+    setSelectedInterests(current =>
+      current.includes(id) ? current.filter(item => item !== id) : [...current, id]
+    );
   }
 
   function toggleIntention(id) {
@@ -158,7 +167,7 @@ export default function HomePageTwo() {
         </div>
         <p className="signal-sidebar-caption">Choose where to go</p>
         <nav className="signal-interest-list">
-          {signals.map(signal => (
+          {signals.filter(signal => selectedInterests.includes(signal.id)).map(signal => (
             <Link key={signal.id} href={'/space/' + signal.id + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
               <span>{signal.symbol}</span>
               <span>{signal.name}</span>
@@ -166,8 +175,44 @@ export default function HomePageTwo() {
             </Link>
           ))}
         </nav>
+        <button type="button" className="signal-add-interest" onClick={() => setInterestPickerOpen(true)}>
+          <span>＋</span> Add interests
+        </button>
         <div className="signal-sidebar-foot">INTERESTS CAN CHANGE</div>
       </aside>
+
+      {interestPickerOpen && (
+        <div className="signal-interest-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setInterestPickerOpen(false); }}>
+          <section className="signal-interest-picker" role="dialog" aria-modal="true" aria-labelledby="signal-interest-picker-title">
+            <div className="signal-interest-picker-heading">
+              <div>
+                <p className="signal-eyebrow">MAKE THIS SPACE YOURS</p>
+                <h2 id="signal-interest-picker-title">Add your interests</h2>
+                <p>Choose the subjects you want to see in your sidebar. You can change them whenever you like.</p>
+              </div>
+              <button type="button" className="signal-interest-picker-close" onClick={() => setInterestPickerOpen(false)} aria-label="Close interest selector">×</button>
+            </div>
+            <label className="signal-interest-picker-search">
+              <span>⌕</span>
+              <input value={interestSearch} onChange={event => setInterestSearch(event.target.value)} placeholder="Find an interest..." autoFocus />
+            </label>
+            <div className="signal-interest-picker-list">
+              {signals.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).map(signal => (
+                <button type="button" key={signal.id} onClick={() => toggleInterest(signal.id)} className={'signal-interest-choice signal-interest-' + signal.color + (selectedInterests.includes(signal.id) ? ' is-selected' : '')} aria-pressed={selectedInterests.includes(signal.id)}>
+                  <span className="signal-interest-choice-symbol">{signal.symbol}</span>
+                  <span><b>{signal.name}</b><small>{signal.note}</small></span>
+                  <i>{selectedInterests.includes(signal.id) ? '✓' : '+'}</i>
+                </button>
+              ))}
+              {signals.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).length === 0 && <p className="signal-interest-no-match">No interests match that search yet.</p>}
+            </div>
+            <div className="signal-interest-picker-footer">
+              <span>{selectedInterests.length} selected</span>
+              <button type="button" onClick={() => setInterestPickerOpen(false)}>Done</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       <div className="signal-discovery-layout">
       <section className="signal-section" id="your-signals">
