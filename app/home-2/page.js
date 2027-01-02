@@ -419,6 +419,32 @@ export default function HomePageTwo() {
       <section className="signal-direction-empty" id="your-direction" aria-label="Your direction">
         <span className="signal-direction-mark">↗</span>
         <p className="signal-eyebrow">YOUR DIRECTION</p>
+        <div className="signal-direction-intro">
+          <h2>Choose what you want to <em>move forward.</em></h2>
+          <p>Discover a cause that matters to you, help one grow, or make a call that brings people together around something that needs to happen.</p>
+        </div>
+        <div className="signal-direction-actions">
+          <Link href="/directory/" className="signal-direction-action">
+            <span className="signal-direction-action-icon">◎</span>
+            <span><small>DISCOVER</small><b>Explore a cause</b><i>Find a cause that interests you and see what is taking shape.</i></span>
+            <strong>↗</strong>
+          </Link>
+          <Link href="/directory/" className="signal-direction-action">
+            <span className="signal-direction-action-icon">✳</span>
+            <span><small>START SOMETHING</small><b>Launch a cause</b><i>Bring an issue or purpose into Si and invite others to take part.</i></span>
+            <strong>↗</strong>
+          </Link>
+          <Link href="/directory/" className="signal-direction-action">
+            <span className="signal-direction-action-icon">↗</span>
+            <span><small>MAKE AN INVITATION</small><b>Make a call</b><i>Ask people to contribute, collaborate, support, or join an effort.</i></span>
+            <strong>↗</strong>
+          </Link>
+          <Link href="#events" className="signal-direction-action">
+            <span className="signal-direction-action-icon">⌕</span>
+            <span><small>FIND YOUR PLACE</small><b>Find a call</b><i>Explore invitations and activities you may want to respond to.</i></span>
+            <strong>↗</strong>
+          </Link>
+        </div>
         <button
           type="button"
           className={'signal-direction-interest-toggle' + (interestsInSidebar ? ' is-active' : '')}
