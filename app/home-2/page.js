@@ -220,7 +220,7 @@ export default function HomePageTwo() {
       </header>
 
       <nav className="signal-action-subnav" aria-label="To do today">
-        <span className="signal-action-label">TO DO TODAY</span>
+        <span className="signal-action-label">WHAT WOULD YOU LIKE TO DO?</span>
         <div className="signal-action-options">
           {intentions.map(item => (
             <button
