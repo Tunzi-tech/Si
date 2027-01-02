@@ -89,6 +89,7 @@ export default function HomePageTwo() {
   const [search, setSearch] = useState('');
   const [selectedIntentions, setSelectedIntentions] = useState([]);
   const [selectedInterests, setSelectedInterests] = useState(() => signals.map(signal => signal.id));
+  const [interestsInSidebar, setInterestsInSidebar] = useState(false);
   const [interestPickerOpen, setInterestPickerOpen] = useState(false);
   const [interestSearch, setInterestSearch] = useState('');
 
@@ -222,24 +223,29 @@ export default function HomePageTwo() {
         </div>
       </nav>
 
-      <aside className="signal-interest-sidebar" aria-label="Your interests">
+      <aside className="signal-interest-sidebar" id="your-interests-sidebar" aria-label="Your interests">
         <div className="signal-sidebar-heading">
           <span className="signal-sidebar-orbit">◉</span>
           <span>YOUR INTERESTS</span>
         </div>
-        <p className="signal-sidebar-caption">Choose where to go</p>
-        <nav className="signal-interest-list">
-          {interestOptions.filter(interest => selectedInterests.includes(interest.id)).map(signal => (
-            <Link key={signal.id} href={'/space/' + (signal.space || signal.id) + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
-              <span>{signal.symbol}</span>
-              <span>{signal.name}</span>
-              <i>↗</i>
-            </Link>
-          ))}
-        </nav>
-        <button type="button" className="signal-add-interest" onClick={() => setInterestPickerOpen(true)}>
-          <span>＋</span> Add interests
-        </button>
+        <p className="signal-sidebar-caption">{interestsInSidebar ? 'Your selected directions' : 'Open Your direction to see your interests'}</p>
+        {interestsInSidebar && (
+          <>
+            <nav className="signal-interest-list">
+              {interestOptions.filter(interest => selectedInterests.includes(interest.id)).map(signal => (
+                <Link key={signal.id} href={'/space/' + (signal.space || signal.id) + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
+                  <span>{signal.symbol}</span>
+                  <span>{signal.name}</span>
+                  <i>↗</i>
+                </Link>
+              ))}
+              {selectedInterests.length === 0 && <p className="signal-sidebar-empty">No interests selected yet.</p>}
+            </nav>
+            <button type="button" className="signal-add-interest" onClick={() => setInterestPickerOpen(true)}>
+              <span>＋</span> Add interests
+            </button>
+          </>
+        )}
         <div className="signal-sidebar-foot">INTERESTS CAN CHANGE</div>
       </aside>
 
@@ -308,6 +314,17 @@ export default function HomePageTwo() {
       <section className="signal-direction-empty" id="your-direction" aria-label="Your direction">
         <span className="signal-direction-mark">↗</span>
         <p className="signal-eyebrow">YOUR DIRECTION</p>
+        <button
+          type="button"
+          className={'signal-direction-interest-toggle' + (interestsInSidebar ? ' is-active' : '')}
+          onClick={() => setInterestsInSidebar(current => !current)}
+          aria-expanded={interestsInSidebar}
+          aria-controls="your-interests-sidebar"
+        >
+          <span>◉</span>
+          Your interests
+          <i>{interestsInSidebar ? '−' : '+'}</i>
+        </button>
         <div className="signal-direction-line" />
       </section>
       </div>
