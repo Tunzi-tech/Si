@@ -36,6 +36,17 @@ export default function Home() {
         <Link href="/login/" className="beginning-nav-enter">Member entry <span>↗</span></Link>
       </header>
 
+      <nav className="beginning-capabilities" aria-label="What you can do in Si">
+        <div className="beginning-capabilities-intro">
+          <span>STEP INTO SI</span>
+          <strong>What would you like to do?</strong>
+        </div>
+        <Link href="#in-motion"><i>◉</i><span><b>Explore conversations</b><small>Questions &amp; perspectives</small></span><em>↗</em></Link>
+        <Link href="#in-motion"><i>✳</i><span><b>Join activities</b><small>Rooms, games &amp; meetups</small></span><em>↗</em></Link>
+        <Link href="#spaces"><i>⌁</i><span><b>Discover interests</b><small>Find your spaces</small></span><em>↗</em></Link>
+        <Link href="/login/"><i>↗</i><span><b>Connect &amp; create</b><small>People, projects &amp; ideas</small></span><em>↗</em></Link>
+      </nav>
+
       <section className="beginning-hero">
         <div className="beginning-sky" aria-hidden="true"><span className="beginning-sun" /><span className="beginning-orbit orbit-one" /><span className="beginning-orbit orbit-two" /><span className="beginning-island island-one" /><span className="beginning-island island-two" /><span className="beginning-island island-three" /></div>
       <section className="beginning-motion" id="in-motion">
