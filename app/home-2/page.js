@@ -392,6 +392,28 @@ export default function HomePageTwo() {
           Your interests
           <i>{interestsInSidebar ? '−' : '+'}</i>
         </button>
+        {interestsInSidebar && (
+          <div className="signal-direction-interest-subitems" aria-label="Your selected interest categories">
+            {['Spaces', 'Subjects', 'Activities', 'Causes', 'Fields', 'Questions', 'Things to do'].map(category => {
+              const items = interestOptions.filter(interest => interest.category === category && selectedInterests.includes(interest.id));
+              return items.length ? (
+                <div className="signal-direction-interest-category" key={category}>
+                  <span>{category}</span>
+                  <div>
+                    {items.map(interest => (
+                      <Link
+                        key={interest.id}
+                        href={'/space/' + (interest.space || interest.id) + '/' + (interest.category === 'Spaces' ? '' : '?topic=' + encodeURIComponent(interest.name) + '#space-topics')}
+                      >
+                        {interest.name} <i>↗</i>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null;
+            })}
+          </div>
+        )}
         <div className="signal-direction-line" />
       </section>
       </div>
