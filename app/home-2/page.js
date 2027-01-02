@@ -24,7 +24,6 @@ export default function HomePageTwo() {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
-  const [selectedIntentions, setSelectedIntentions] = useState([]);
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -77,9 +76,6 @@ export default function HomePageTwo() {
     window.location.replace('/Si/');
   }
 
-  function toggleValue(value, values, setter) {
-    setter(values.includes(value) ? values.filter(item => item !== value) : [...values, value]);
-  }
 
   if (!ready) {
     return (
@@ -111,8 +107,7 @@ export default function HomePageTwo() {
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#discover">Discover</a>
-          <a href="#intentions">Your direction</a>
-          <a href="#your-signals">Interests</a>
+          <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
           <span>⌕</span>
@@ -128,6 +123,24 @@ export default function HomePageTwo() {
           <button className="home-two-button" onClick={signOut}>Sign out</button>
         </div>
       </header>
+
+      <aside className="signal-interest-sidebar" aria-label="Your interests">
+        <div className="signal-sidebar-heading">
+          <span className="signal-sidebar-orbit">◉</span>
+          <span>YOUR INTERESTS</span>
+        </div>
+        <p className="signal-sidebar-caption">Choose where to go</p>
+        <nav className="signal-interest-list">
+          {signals.map(signal => (
+            <Link key={signal.id} href={'/space/' + signal.id + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
+              <span>{signal.symbol}</span>
+              <span>{signal.name}</span>
+              <i>↗</i>
+            </Link>
+          ))}
+        </nav>
+        <div className="signal-sidebar-foot">INTERESTS CAN CHANGE</div>
+      </aside>
 
       <div className="signal-discovery-layout">
       <section className="signal-section" id="your-signals">
@@ -158,29 +171,10 @@ export default function HomePageTwo() {
         </div>
         <p className="signal-create-note">Something missing? New subjects and more specific interests can be added as the space grows.</p>
       </section>
-      <section className="signal-intentions-section" id="intentions">
-        <div className="signal-section-heading">
-          <div>
-            <p className="signal-eyebrow">CHOOSE YOUR WAY IN</p>
-            <h2>What would you like <span>to do?</span></h2>
-            <p className="signal-section-lead">Choose one or more ways you want to take part. You can explore, exchange, ask, or do something together.</p>
-          </div>
-        </div>
-        <div className="intention-grid">
-          {intentions.map(item => (
-            <button
-              type="button"
-              key={item.id}
-              className={'intention-card' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
-              onClick={() => toggleValue(item.id, selectedIntentions, setSelectedIntentions)}
-              aria-pressed={selectedIntentions.includes(item.id)}
-            >
-              <span className="intention-symbol">{item.symbol}</span>
-              <span className="intention-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
-              <span className="intention-check">{selectedIntentions.includes(item.id) ? '✓' : '+'}</span>
-            </button>
-          ))}
-        </div>
+      <section className="signal-direction-empty" id="your-direction" aria-label="Your direction">
+        <span className="signal-direction-mark">↗</span>
+        <p className="signal-eyebrow">YOUR DIRECTION</p>
+        <div className="signal-direction-line" />
       </section>
       </div>
 
