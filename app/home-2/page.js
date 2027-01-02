@@ -243,6 +243,7 @@ export default function HomePageTwo() {
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#home-discover">Discover</a>
           <a href="#rooms">Rooms</a>
+          <a href="#your-signals">Spaces</a>
           <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
