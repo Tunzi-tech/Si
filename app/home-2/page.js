@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '../../lib/supabase';
+import CommunitySubjects from '../../components/CommunitySubjects';
 
 const signals = [
   { id: 'philosophy', name: 'Philosophy', note: 'Ideas, meaning, and different ways to see life', color: 'violet', symbol: '◉' },
@@ -135,6 +136,8 @@ export default function HomePageTwo() {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
+  const [currentUserId, setCurrentUserId] = useState('');
+  const [subjectMemberships, setSubjectMemberships] = useState([]);
   const [avatarUrl, setAvatarUrl] = useState('');
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -181,6 +184,7 @@ export default function HomePageTwo() {
       }
 
       setEmail(user.email || '');
+      setCurrentUserId(user.id);
       setAvatarUrl(user.user_metadata?.avatar_url || user.user_metadata?.picture || '');
       setStatus('');
       setReady(true);
@@ -305,7 +309,7 @@ export default function HomePageTwo() {
         {interestsInSidebar && (
           <>
             <nav className="signal-interest-list">
-              {['Spaces', 'Subjects', 'Activities', 'Causes', 'Fields', 'Questions', 'Things to do'].map(category => {
+              {['Spaces', 'Activities', 'Causes', 'Fields', 'Questions', 'Things to do'].map(category => {
                 const items = interestOptions.filter(interest => interest.category === category && selectedInterests.includes(interest.id));
                 return items.length ? (
                   <section className="signal-interest-group" key={category}>
@@ -379,6 +383,8 @@ export default function HomePageTwo() {
           </div>
         </div>
 
+        <CommunitySubjects userId={currentUserId} search={search} memberships={subjectMemberships} onMembershipsChange={setSubjectMemberships} />
+
         <div className="signal-card-grid">
           {visibleSignals.map(signal => (
             <Link
@@ -432,6 +438,13 @@ export default function HomePageTwo() {
                 </div>
               ) : null;
             })}
+          </div>
+        )}
+        {interestsInSidebar && subjectMemberships.length > 0 && (
+          <div className="signal-direction-interest-subitems signal-direction-member-subjects">
+            <div className="signal-direction-interest-category"><span>Subjects</span><div>
+              <a href="#member-subjects">Your joined and saved subjects ({subjectMemberships.length}) <i>↗</i></a>
+            </div></div>
           </div>
         )}
         <div className="signal-direction-line" />
