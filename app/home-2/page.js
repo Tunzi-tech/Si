@@ -106,7 +106,7 @@ export default function HomePageTwo() {
 
       <header className="home-two-header signal-header">
         <div className="chapter-brand-group">
-          <span className="active-chapter-mark"><span>CHAPTER I</span><small>THE FIRST WAVE</small></span>
+          <span className="active-chapter-mark"><span>CHAPTER I</span><small>The New <em>Beginning.</em></small></span>
           <Link className="home-two-brand" href="/">Si<span className="brand-point">.</span></Link>
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
