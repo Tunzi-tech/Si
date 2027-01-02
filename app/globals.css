@@ -1487,3 +1487,33 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 @media(max-width:650px){
   .signal-direction-interest-toggle{min-height:40px;margin-top:18px;padding:0 12px;font-size:.7rem}
 }
+
+
+/* Home Page 2 — compact profile avatar at the left of the account control */
+.signal-header .signal-account{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;min-width:44px;margin-left:4px
+}
+.signal-account-avatar{
+  display:grid;place-items:center;width:39px;height:39px;padding:0;overflow:hidden;
+  border:1px solid rgba(190,171,255,.48);border-radius:50%;
+  background:linear-gradient(145deg,rgba(139,108,204,.38),rgba(53,66,105,.52));
+  color:#f3edff;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer;
+  box-shadow:0 0 0 3px rgba(170,145,255,.07);transition:border-color .2s,box-shadow .2s,transform .2s
+}
+.signal-account-avatar:hover{border-color:#d2bdff;box-shadow:0 0 0 4px rgba(170,145,255,.14);transform:translateY(-1px)}
+.signal-account-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.signal-account-menu{
+  position:absolute;z-index:30;top:calc(100% + 12px);right:0;display:grid;gap:10px;
+  min-width:190px;padding:13px;border:1px solid rgba(190,171,255,.22);border-radius:12px;
+  background:rgba(15,17,31,.97);box-shadow:0 16px 40px rgba(0,0,0,.38);backdrop-filter:blur(18px)
+}
+.signal-account-menu>span{max-width:220px;overflow:hidden;color:#aaa5bc;font-size:.68rem;text-overflow:ellipsis;white-space:nowrap}
+.signal-account-menu>button{
+  min-height:34px;padding:0 11px;border:1px solid rgba(190,171,255,.2);border-radius:8px;
+  background:rgba(255,255,255,.05);color:#eee9fb;font:inherit;font-size:.7rem;text-align:left;cursor:pointer
+}
+.signal-account-menu>button:hover{background:rgba(160,130,230,.16);border-color:rgba(190,171,255,.45)}
+@media(max-width:650px){
+  .signal-header .signal-account{margin-left:0}
+  .signal-account-avatar{width:34px;height:34px}
+}
