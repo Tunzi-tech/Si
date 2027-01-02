@@ -106,7 +106,7 @@ export default function HomePageTwo() {
           <Link className="home-two-brand" href="/">Si<span className="brand-point">.</span></Link>
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
-          <a className="signal-nav-active" href="#discover">Discover</a>
+          <a className="signal-nav-active" href="#your-signals">Discover</a>
           <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
