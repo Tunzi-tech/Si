@@ -14,7 +14,7 @@ const signals = [
 ];
 
 const interestOptions = [
-  ...signals,
+  ...signals.map(signal => ({ ...signal, category: 'Spaces' })),
   ...[
     ['philosophy','Meaning & purpose','Existence, purpose, and what makes life meaningful'],
     ['philosophy','Ethics & morality','Values, responsibility, fairness, and right or wrong'],
@@ -68,6 +68,38 @@ const interestOptions = [
   ].map(([space, name, note]) => ({
     id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     space,
+    category: 'Subjects',
+    name,
+    note,
+    color: signals.find(signal => signal.id === space).color,
+    symbol: signals.find(signal => signal.id === space).symbol,
+  })),
+  ...[
+    ['life','Sports & movement','Play, train, follow sports, and move together','Activities'],
+    ['life','Writing & reading','Write, read, exchange stories, and explore ideas','Activities'],
+    ['science','Research & experimentation','Investigate questions and test ideas','Activities'],
+    ['colors','Making & creating','Make things, build, design, and experiment','Activities'],
+    ['life','Volunteering','Give time, skills, and support to shared efforts','Activities'],
+    ['life','Environment','Nature, climate, conservation, and sustainable living','Causes'],
+    ['life','Education for all','Access to learning, knowledge, and opportunity','Causes'],
+    ['life','Community wellbeing','Stronger, healthier, more connected communities','Causes'],
+    ['life','Equality & fairness','Fairness, inclusion, rights, and opportunity','Causes'],
+    ['science','Technology','Digital tools, computing, and emerging technologies','Fields'],
+    ['colors','Art & design','Creative practice, visual culture, and design','Fields'],
+    ['life','Business & entrepreneurship','Organizations, ideas, and building ventures','Fields'],
+    ['science','Biological sciences','Living systems, organisms, and life processes','Fields'],
+    ['philosophy','Meaning of progress','What progress means and who it serves','Questions'],
+    ['philosophy','How should we live?','Choices, values, and ways of living','Questions'],
+    ['life','How do communities form?','Belonging, cooperation, and collective life','Questions'],
+    ['science','How does the universe work?','The principles and mysteries of the universe','Questions'],
+    ['life','Learn something together','Shared learning, practice, and discovery','Things to do'],
+    ['life','Collaborate on an idea','Find others and move an idea forward','Things to do'],
+    ['life','Meet people nearby','Discover local people and activities','Things to do'],
+    ['life','Start a project','Turn an interest into something tangible','Things to do'],
+  ].map(([space, name, note, category]) => ({
+    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    space,
+    category,
     name,
     note,
     color: signals.find(signal => signal.id === space).color,
@@ -253,13 +285,19 @@ export default function HomePageTwo() {
         {interestsInSidebar && (
           <>
             <nav className="signal-interest-list">
-              {interestOptions.filter(interest => selectedInterests.includes(interest.id)).map(signal => (
-                <Link key={signal.id} href={'/space/' + (signal.space || signal.id) + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
-                  <span>{signal.symbol}</span>
-                  <span>{signal.name}</span>
-                  <i>↗</i>
-                </Link>
-              ))}
+              {['Spaces', 'Subjects', 'Activities', 'Causes', 'Fields', 'Questions', 'Things to do'].map(category => {
+                const items = interestOptions.filter(interest => interest.category === category && selectedInterests.includes(interest.id));
+                return items.length ? (
+                  <section className="signal-interest-group" key={category}>
+                    <h3>{category}</h3>
+                    {items.map(signal => (
+                      <Link key={signal.id} href={'/space/' + (signal.space || signal.id) + '/'} className={'signal-interest-link signal-interest-' + signal.color}>
+                        <span>{signal.symbol}</span><span>{signal.name}</span><i>↗</i>
+                      </Link>
+                    ))}
+                  </section>
+                ) : null;
+              })}
               {selectedInterests.length === 0 && <p className="signal-sidebar-empty">No interests selected yet.</p>}
             </nav>
             <button type="button" className="signal-add-interest" onClick={() => setInterestPickerOpen(true)}>
@@ -286,13 +324,21 @@ export default function HomePageTwo() {
               <input value={interestSearch} onChange={event => setInterestSearch(event.target.value)} placeholder="Find an interest..." autoFocus />
             </label>
             <div className="signal-interest-picker-list">
-              {interestOptions.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).map(signal => (
-                <button type="button" key={signal.id} onClick={() => toggleInterest(signal.id)} className={'signal-interest-choice signal-interest-' + signal.color + (selectedInterests.includes(signal.id) ? ' is-selected' : '')} aria-pressed={selectedInterests.includes(signal.id)}>
-                  <span className="signal-interest-choice-symbol">{signal.symbol}</span>
-                  <span><b>{signal.name}</b><small>{signal.note}</small></span>
-                  <i>{selectedInterests.includes(signal.id) ? '✓' : '+'}</i>
-                </button>
-              ))}
+              {['Spaces', 'Subjects', 'Activities', 'Causes', 'Fields', 'Questions', 'Things to do'].map(category => {
+                const items = interestOptions.filter(signal => signal.category === category && (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase()));
+                return items.length ? (
+                  <section className="signal-picker-group" key={category}>
+                    <h3>{category}</h3>
+                    {items.map(signal => (
+                      <button type="button" key={signal.id} onClick={() => toggleInterest(signal.id)} className={'signal-interest-choice signal-interest-' + signal.color + (selectedInterests.includes(signal.id) ? ' is-selected' : '')} aria-pressed={selectedInterests.includes(signal.id)}>
+                        <span className="signal-interest-choice-symbol">{signal.symbol}</span>
+                        <span><b>{signal.name}</b><small>{signal.note}</small></span>
+                        <i>{selectedInterests.includes(signal.id) ? '✓' : '+'}</i>
+                      </button>
+                    ))}
+                  </section>
+                ) : null;
+              })}
               {interestOptions.filter(signal => (signal.name + ' ' + signal.note).toLowerCase().includes(interestSearch.toLowerCase())).length === 0 && <p className="signal-interest-no-match">No interests match that search yet.</p>}
             </div>
             <div className="signal-interest-picker-footer">
