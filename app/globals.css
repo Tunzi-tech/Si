@@ -1800,3 +1800,32 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .signal-search-shortcuts{order:3;margin:0;flex:1;justify-content:flex-end}
   .signal-search-shortcuts a{font-size:.7rem}
 }
+
+
+/* Home Page 2 — invitation to explore before the personal interests rail */
+.signal-sidebar-invitation{
+  display:grid;gap:10px;padding:15px 11px 18px;
+  border:1px solid rgba(157,133,226,.19);border-radius:13px;
+  background:linear-gradient(145deg,rgba(94,68,145,.16),rgba(25,29,48,.2));
+}
+.signal-sidebar-invitation>p{
+  margin:0;color:#9d8bc8;font-size:.52rem;font-weight:800;letter-spacing:.16em
+}
+.signal-sidebar-invitation h2{
+  margin:0;color:#eee8fb;font-size:1.08rem;font-weight:550;letter-spacing:-.045em;line-height:1.18
+}
+.signal-sidebar-invitation h2 em{color:#b69aff;font-style:normal}
+.signal-sidebar-invitation>span{
+  color:#918da5;font-size:.65rem;line-height:1.6
+}
+.signal-sidebar-invitation>a{
+  display:flex;align-items:center;justify-content:space-between;min-height:32px;
+  margin-top:2px;padding:0 9px;border:1px solid rgba(174,145,255,.24);border-radius:8px;
+  color:#d6c7ff;font-size:.65rem;text-decoration:none;transition:background .2s,border-color .2s
+}
+.signal-sidebar-invitation>a:hover{border-color:rgba(174,145,255,.55);background:rgba(174,145,255,.1)}
+.signal-sidebar-invitation>a i{color:#a98bff;font-style:normal}
+.signal-sidebar-divider{height:1px;margin:16px 2px 14px;background:rgba(183,174,211,.12)}
+@media(max-width:650px){
+  .signal-sidebar-invitation,.signal-sidebar-divider{display:none}
+}
