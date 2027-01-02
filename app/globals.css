@@ -1781,3 +1781,22 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .signal-direction-member-subjects a i{color:#78b5ff;font-style:normal}
 @media(max-width:850px){.signal-member-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.signal-member-subjects{padding:14px}.signal-member-subjects-heading{align-items:flex-start;flex-direction:column}.signal-member-subject-grid{grid-template-columns:1fr}}
+
+
+/* Home Page 2 — Subjects and Events shortcuts beside search */
+.signal-search-shortcuts{
+  display:flex;align-items:center;gap:clamp(10px,1.5vw,20px);flex:0 0 auto
+}
+.signal-search-shortcuts a{
+  color:#aaa3c1;font-size:.74rem;text-decoration:none;white-space:nowrap;
+  transition:color .2s ease
+}
+.signal-search-shortcuts a:hover{color:#f0eaff}
+.signal-search-shortcuts i{margin-left:4px;color:#8f7ce0;font-style:normal}
+@media(max-width:1000px){
+  .signal-search-shortcuts{order:5;margin-left:auto}
+}
+@media(max-width:650px){
+  .signal-search-shortcuts{order:3;margin:0;flex:1;justify-content:flex-end}
+  .signal-search-shortcuts a{font-size:.7rem}
+}
