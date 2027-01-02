@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase';
 export default function ChooseHomePage() {
   const router = useRouter();
   const [status, setStatus] = useState('Verifying your Si access…');
+  const [memberRole, setMemberRole] = useState('');
 
   useEffect(() => {
     if (!supabase) {
@@ -27,7 +28,7 @@ export default function ChooseHomePage() {
 
       const { data: member, error: memberError } = await supabase
         .from('members')
-        .select('status')
+        .select('role, status')
         .eq('user_id', data.session.user.id)
         .maybeSingle();
 
@@ -43,6 +44,7 @@ export default function ChooseHomePage() {
         return;
       }
 
+      setMemberRole(member.role || '');
       setStatus('');
     }
 
@@ -86,6 +88,7 @@ export default function ChooseHomePage() {
           <span className="home-choice-action">Enter Home Page 2 <span aria-hidden="true">→</span></span>
         </button>
       </div>
+      {memberRole === 'admin' && <p className="choice-footnote"><a href="/admin/chapters/">Open the Si Chapter Studio ↗</a></p>}
       <p className="choice-footnote">Both spaces are private and require an approved Si account.</p>
     </main>
   );
