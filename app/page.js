@@ -36,16 +36,39 @@ export default function Home() {
         <Link href="/login/" className="beginning-nav-enter">Member entry <span>↗</span></Link>
       </header>
 
-      <nav className="beginning-capabilities" aria-label="What you can do in Si">
-        <div className="beginning-capabilities-intro">
-          <span>STEP INTO SI</span>
-          <strong>What would you like to do?</strong>
+      <section className="beginning-welcome" aria-label="Discover Si and get started">
+        <div className="beginning-welcome-intro">
+          <p className="beginning-kicker"><span /> A PLACE TO FIND WHAT MOVES YOU</p>
+          <h1>What brings you <em>here?</em></h1>
+          <p>Si brings people together around questions, interests, and things they want to make happen. You can look around, join something, or start with an idea of your own.</p>
         </div>
-        <Link href="#in-motion"><i>◉</i><span><b>Explore conversations</b><small>Questions &amp; perspectives</small></span><em>↗</em></Link>
-        <Link href="#in-motion"><i>✳</i><span><b>Join activities</b><small>Rooms, games &amp; meetups</small></span><em>↗</em></Link>
-        <Link href="#spaces"><i>⌁</i><span><b>Discover interests</b><small>Find your spaces</small></span><em>↗</em></Link>
-        <Link href="/login/"><i>↗</i><span><b>Connect &amp; create</b><small>People, projects &amp; ideas</small></span><em>↗</em></Link>
-      </nav>
+        <div className="beginning-welcome-paths">
+          <Link href="#in-motion" className="beginning-welcome-card welcome-new">
+            <span className="beginning-welcome-step">NEW TO SI</span>
+            <b>See what is happening</b>
+            <p>Discover conversations, people coming together, and ideas taking shape.</p>
+            <span className="beginning-welcome-action">See what is moving <i>↗</i></span>
+          </Link>
+          <Link href="#spaces" className="beginning-welcome-card welcome-explore">
+            <span className="beginning-welcome-step">FOLLOW YOUR CURIOSITY</span>
+            <b>Explore subjects</b>
+            <p>Find a topic that interests you and see the different ways to take part.</p>
+            <span className="beginning-welcome-action">Explore spaces <i>↗</i></span>
+          </Link>
+          <Link href="/login/" className="beginning-welcome-card welcome-member">
+            <span className="beginning-welcome-step">READY TO PARTICIPATE</span>
+            <b>Enter the platform</b>
+            <p>Continue into Si to connect with people and take part in shared activities.</p>
+            <span className="beginning-welcome-action">Member entry <i>↗</i></span>
+          </Link>
+        </div>
+        <div className="beginning-welcome-quick">
+          <span>ALREADY KNOW WHERE YOU WANT TO GO?</span>
+          <Link href="#in-motion">Join a conversation</Link>
+          <Link href="#spaces">Find a subject</Link>
+          <Link href="/login/">Sign in</Link>
+        </div>
+      </section>
 
       <section className="beginning-hero">
         <div className="beginning-sky" aria-hidden="true"><span className="beginning-sun" /><span className="beginning-orbit orbit-one" /><span className="beginning-orbit orbit-two" /><span className="beginning-island island-one" /><span className="beginning-island island-two" /><span className="beginning-island island-three" /></div>
