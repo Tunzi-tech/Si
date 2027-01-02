@@ -189,6 +189,7 @@ export default function SubjectSpacePage({ subject }) {
   const [discoveryFilter, setDiscoveryFilter] = useState('All');
   const [savedItems, setSavedItems] = useState([]);
   const [participatingItems, setParticipatingItems] = useState([]);
+  const [showActivityNav, setShowActivityNav] = useState(true);
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -282,15 +283,20 @@ export default function SubjectSpacePage({ subject }) {
 
         <div className="space-preview-note"><span>i</span><p>This is a design preview with example activity. Real conversations, members, room attendance, and event bookings will appear here once those community features are connected to Si.</p></div>
 
-        <div className="community-main-grid">
-          <aside className="space-activity-sidebar" aria-label="Explore activities in this space">
-            <p className="space-activity-sidebar-label">STEP INTO THIS SPACE</p>
+        <div className="space-activity-dock">
+          <div className="space-activity-dock-heading">
+            <div><p className="space-activity-sidebar-label">STEP INTO THIS SPACE</p><span>Find a way to take part — online or in the world around you.</span></div>
+            <button type="button" className="space-activity-toggle" aria-expanded={showActivityNav} onClick={() => setShowActivityNav(value => !value)}>{showActivityNav ? 'Hide activities' : 'Explore activities'} <span>{showActivityNav ? '−' : '+'}</span></button>
+          </div>
+          {showActivityNav && <nav className="space-activity-dock-links" aria-label="Explore activities in this space">
             <button type="button" className="space-activity-nav-link" onClick={() => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })}><span>◉</span><span>Online events</span><i>↗</i></button>
             <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌖</span><span>Real-life meetups</span><i>↗</i></button>
             <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>✳</span><span>Challenges</span><i>↗</i></button>
             <button type="button" className="space-activity-nav-link" onClick={() => { setDiscoveryFilter('All'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>⌁</span><span>Activities</span><i>↗</i></button>
-            <div className="space-activity-sidebar-note">Find a way to take part — online or in the world around you.</div>
-          </aside>
+          </nav>}
+        </div>
+
+        <div className="community-main-grid">
           <div className="community-primary-column">
             <section className="community-section events-section" id="events">
               <div className="community-section-heading"><div><p className="space-kicker">BEYOND THE FEED</p><h2>Things happening <span>together.</span></h2><p>Online sessions, community gatherings, and real-life meetups.</p></div><span className="event-section-tag">ONLINE + IN PERSON</span></div>
