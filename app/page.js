@@ -22,7 +22,13 @@ export default function Home() {
     <main className="beginning-page">
       <header className="beginning-nav">
         <Link href="/" className="beginning-brand"><span className="beginning-mark">✳</span> Si</Link>
-        <span className="beginning-nav-note">A PLATFORM IN ITS FIRST CHAPTER</span>
+        <div className="beginning-nav-chapter">
+          <span className="beginning-nav-note">A PLATFORM IN ITS FIRST CHAPTER</span>
+          <span className="beginning-nav-cycle chapter-title-stage" aria-label="Chapter I — The First Wave; The New Beginning">
+            <span className="chapter-title-first">CHAPTER I — THE FIRST WAVE</span>
+            <span className="chapter-title-next">THE NEW BEGINNING</span>
+          </span>
+        </div>
         <Link href="/login/" className="beginning-nav-enter">Member entry <span>↗</span></Link>
       </header>
 
