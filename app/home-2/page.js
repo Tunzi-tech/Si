@@ -220,7 +220,10 @@ export default function HomePageTwo() {
           <Link className="home-two-brand" href="/">See<span className="brand-blue-a">a</span><span className="brand-point">.</span></Link>
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
-          <a className="signal-nav-active" href="#your-signals">Discover</a>
+          <a className="signal-nav-active" href="#home-discover">Discover</a>
+          <a href="#your-signals">Subjects</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#events">Events</a>
           <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
@@ -349,7 +352,7 @@ export default function HomePageTwo() {
         </div>
       )}
 
-      <div className="signal-discovery-layout">
+      <div className="signal-discovery-layout" id="home-discover">
       <section className="signal-section" id="your-signals">
         <div className="signal-section-heading">
           <div>
@@ -417,6 +420,40 @@ export default function HomePageTwo() {
         <div className="signal-direction-line" />
       </section>
       </div>
+
+      <section className="signal-hub-listing signal-hub-rooms" id="rooms">
+        <div className="signal-hub-listing-heading">
+          <div><p className="signal-eyebrow">COME TOGETHER</p><h2>Rooms that are <span>open.</span></h2><p>Small spaces to talk, play, listen, learn, or make something together.</p></div>
+          <span className="signal-hub-listing-tag">ROOMS ACROSS SI</span>
+        </div>
+        <div className="signal-hub-listing-grid">
+          {[
+            {space:'philosophy',name:'The open question',detail:'Bring a thought. Explore different perspectives.',kind:'Conversation room'},
+            {space:'games',name:'Looking for players',detail:'Find a team and start a co-op session.',kind:'Play together'},
+            {space:'music',name:'Now playing together',detail:'Share tracks and discover unexpected sounds.',kind:'Listening room'},
+          ].map(room => <Link className="signal-hub-listing-card" href={'/space/' + room.space + '/#rooms'} key={room.name}>
+            <span>{room.kind}</span><h3>{room.name}</h3><p>{room.detail}</p><b>Enter this space <i>↗</i></b>
+          </Link>)}
+        </div>
+        <p className="signal-hub-listing-note">Illustrative room examples. Open the subject space to explore its rooms.</p>
+      </section>
+
+      <section className="signal-hub-listing signal-hub-events" id="events">
+        <div className="signal-hub-listing-heading">
+          <div><p className="signal-eyebrow">BEYOND THE FEED</p><h2>Events to take <span>part in.</span></h2><p>Online gatherings and shared experiences that bring people together.</p></div>
+          <span className="signal-hub-listing-tag">ONLINE + IN PERSON</span>
+        </div>
+        <div className="signal-hub-listing-grid">
+          {[
+            {space:'games',name:'Community co-op night',detail:'Meet players, choose a game, and play together.',kind:'Games'},
+            {space:'science',name:'The science of everyday things',detail:'Bring a question and explore how things work.',kind:'Science & discovery'},
+            {space:'music',name:'A journey through sound',detail:'A shared listening session and exchange.',kind:'Music & sound'},
+          ].map(event => <Link className="signal-hub-listing-card" href={'/space/' + event.space + '/#events'} key={event.name}>
+            <span>{event.kind}</span><h3>{event.name}</h3><p>{event.detail}</p><b>Explore event <i>↗</i></b>
+          </Link>)}
+        </div>
+        <p className="signal-hub-listing-note">Illustrative event examples. Open a subject space for its event details.</p>
+      </section>
 
       <section className="signal-next-step">
         <div className="next-step-light" aria-hidden="true" />
