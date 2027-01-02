@@ -83,7 +83,7 @@ export default function WelcomeExperiences() {
       <div className="beginning-wall-label"><span className="beginning-wall-glint" /> THE SI PREVIEW · A WINDOW INTO THE PLATFORM</div>
       <p className="beginning-wall-copy">Choose any path to see a fuller example of how it could work inside Si. Explore the examples here; joining, publishing, and connecting with members happens inside Si.</p>
     </div>
-    <div className="beginning-welcome-paths">
+    <div className="beginning-welcome-paths" id="welcome-paths">
       {experiences.map((item,index) => <a key={item.id} href={'#experience-' + item.id} className="beginning-welcome-card welcome-path-card">
         <span className="beginning-welcome-step">{String(index+1).padStart(2,'0')} / {item.step}</span>
         <b>{item.title}</b>
@@ -93,7 +93,7 @@ export default function WelcomeExperiences() {
     </div>
     <div className="beginning-experience-sections">
       {experiences.map((item,index) => <section className="beginning-experience-preview beginning-experience-detail" id={'experience-' + item.id} key={item.id}>
-        <div className="beginning-preview-top"><span><i /> EXAMPLE {String(index+1).padStart(2,'0')} · {item.step}</span><a href="#top">BACK TO PATHS ↑</a></div>
+        <div className="beginning-preview-top"><span><i /> EXAMPLE {String(index+1).padStart(2,'0')} · {item.step}</span><a href="#welcome-paths">BACK TO PATHS ↑</a></div>
         <div className="beginning-preview-content">
           <div className="beginning-preview-scene">
             <span>{item.meta}</span><h3>{item.scene}</h3><p>{item.body}</p>
