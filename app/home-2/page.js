@@ -267,7 +267,7 @@ export default function HomePageTwo() {
         <div className="signal-search-shortcuts" aria-label="Quick links">
           <a href="#your-signals">Subjects <i>↗</i></a>
           <a href="#your-direction">Causes <i>↗</i></a>
-          <a href="/communities/">Communities <i>↗</i></a>
+          <a href="/directory/">Communities <i>↗</i></a>
         </div>
         <div className="home-two-account signal-account">
           <button
