@@ -86,6 +86,8 @@ export default function HomePageTwo() {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedIntentions, setSelectedIntentions] = useState([]);
   const [selectedInterests, setSelectedInterests] = useState(() => signals.map(signal => signal.id));
@@ -130,6 +132,7 @@ export default function HomePageTwo() {
       }
 
       setEmail(user.email || '');
+      setAvatarUrl(user.user_metadata?.avatar_url || user.user_metadata?.picture || '');
       setStatus('');
       setReady(true);
     }
@@ -197,9 +200,22 @@ export default function HomePageTwo() {
             placeholder="Search anything..."
           />
         </div>
-        <div className="home-two-account">
-          <span>{email}</span>
-          <button className="home-two-button" onClick={signOut}>Sign out</button>
+        <div className="home-two-account signal-account">
+          <button
+            type="button"
+            className="signal-account-avatar"
+            onClick={() => setAccountMenuOpen(current => !current)}
+            aria-label="Open account menu"
+            aria-expanded={accountMenuOpen}
+          >
+            {avatarUrl ? <img src={avatarUrl} alt="Your profile" referrerPolicy="no-referrer" /> : <span>{(email || 'S').slice(0, 1).toUpperCase()}</span>}
+          </button>
+          {accountMenuOpen && (
+            <div className="signal-account-menu">
+              <span>{email}</span>
+              <button type="button" onClick={signOut}>Sign out</button>
+            </div>
+          )}
         </div>
       </header>
 
