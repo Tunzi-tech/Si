@@ -190,6 +190,7 @@ export default function SubjectSpacePage({ subject }) {
   const [savedItems, setSavedItems] = useState([]);
   const [participatingItems, setParticipatingItems] = useState([]);
   const [showActivityNav, setShowActivityNav] = useState(true);
+  const [showPageNav, setShowPageNav] = useState(true);
 
   useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
@@ -264,10 +265,28 @@ export default function SubjectSpacePage({ subject }) {
           </nav>}
         </div>
 
+      <aside className="space-page-dock" aria-label="Page contents">
+        <div className="space-page-dock-heading">
+          <div><p className="space-page-sidebar-label">ON THIS PAGE</p><span>Jump directly to any part of this space.</span></div>
+          <button type="button" className="space-page-toggle" aria-expanded={showPageNav} onClick={() => setShowPageNav(value => !value)}>{showPageNav ? "Hide map" : "Page map"} <span>{showPageNav ? "−" : "+"}</span></button>
+        </div>
+        {showPageNav && <nav className="space-page-dock-links" aria-label="Sections on this page">
+          <a href="#space-overview"><span>◈</span>Overview</a>
+          <a href="#space-topics"><span>⌘</span>Explore topics</a>
+          <a href="#events"><span>◉</span>Events & meetups</a>
+          <a href="#rooms"><span>⌂</span>Open rooms</a>
+          <a href="#activity"><span>⌁</span>Conversations & activities</a>
+          <a href="#space-pulse"><span>✳</span>Space pulse</a>
+          <a href="#space-challenges"><span>✦</span>Challenges</a>
+          <a href="#space-questions"><span>?</span>Questions</a>
+          <a href="#space-meetups"><span>⌖</span>Real-life meetups</a>
+        </nav>}
+      </aside>
+
       <div className="community-wrap">
         <div className="space-breadcrumb"><Link href="/home-2/">← All subjects</Link><span>/</span><span>{space.name}</span><span className="preview-label">SPACE PREVIEW</span></div>
 
-        <section className="space-intro">
+        <section className="space-intro" id="space-overview">
           <div className="space-intro-copy">
             <p className="space-kicker"><i /> SI COMMUNITY SPACE</p>
             <div className="space-title-row"><span className="space-emblem">{space.symbol}</span><h1>{space.name}</h1></div>
@@ -288,7 +307,7 @@ export default function SubjectSpacePage({ subject }) {
           </section>
         </section>
 
-        <section className="space-topic-explorer" aria-label={space.name + ' topics'}>
+        <section className="space-topic-explorer" id="space-topics" aria-label={space.name + ' topics'}>
           <div className="topic-explorer-heading"><div><p className="space-kicker">EXPLORE THE SUBJECT</p><h2>Find your corner of <span>{space.name}.</span></h2><p>Explore a specific area, or move between different interests whenever you like.</p></div><span>{topicGroups[subject]?.length || 0} AREAS TO EXPLORE</span></div>
           <div className="space-topic-grid">{(topicGroups[subject] || []).map(([topic, detail], index) => <button type="button" className={'space-topic-card ' + (selectedTopic === topic ? 'is-selected' : '')} key={topic} onClick={() => { setSelectedTopic(old => old === topic ? '' : topic); setNotice(''); }}><span className="topic-card-number">{String(index + 1).padStart(2,'0')}</span><strong>{topic}</strong><small>{detail}</small><i>Explore ↗</i></button>)}</div>
           {selectedTopic && <div className="selected-topic-bar"><span>YOUR CURRENT EXPLORATION</span><strong>{selectedTopic}</strong><button onClick={() => { setDraft('I would like to explore ' + selectedTopic + ' with others.'); document.getElementById('activity')?.scrollIntoView({behavior:'smooth'}); }}>Find conversations about this ↘</button><button className="topic-clear" onClick={() => setSelectedTopic('')}>Clear</button></div>}
@@ -328,7 +347,7 @@ export default function SubjectSpacePage({ subject }) {
           </div>
 
           <aside className="community-side-column">
-            <section className="side-panel pulse-panel">
+            <section className="side-panel pulse-panel" id="space-pulse">
               <div className="side-panel-heading"><span>SPACE PULSE</span><b>✳</b></div>
               <h3>Things are taking shape.</h3>
               <p className="pulse-intro">A glimpse of the activity bringing this space to life.</p>
@@ -336,9 +355,9 @@ export default function SubjectSpacePage({ subject }) {
               <div className="pulse-item"><span className="pulse-icon pulse-icon-two">✳</span><div><strong>People coming together</strong><small>Rooms, teams, and shared sessions</small></div><i /></div>
               <div className="pulse-item"><span className="pulse-icon pulse-icon-three">⌁</span><div><strong>New things being discovered</strong><small>Ideas, creations, and experiences</small></div><i /></div>
             </section>
-            <section className="side-panel challenge-panel"><div className="side-panel-heading"><span>TAKE PART</span><b>✦</b></div><h3>Challenges & shared ideas</h3><p className="pulse-intro">Small invitations to make, explore, or try something with others.</p><div className="challenge-card"><span>THIS WEEK'S CHALLENGE</span><strong>{space.name === 'Games' ? 'Make a tiny game concept in 30 minutes.' : 'Share one discovery that changed your perspective.'}</strong><small>Join others · Create at your own pace</small><button onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore challenges ↗</button></div></section>
-            <section className="side-panel prompt-panel"><div className="side-panel-heading"><span>QUESTIONS TO OPEN A DOOR</span><b>✧</b></div>{space.prompts.map((prompt, i) => <button className="prompt-item" key={prompt} onClick={() => { setDraft(prompt); setNotice('Question added to your composer. Make it yours before sharing.'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>0{i + 1}</span><strong>{prompt}</strong><i>↗</i></button>)}</section>
-            <section className="side-panel meetup-panel"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore real-life meetups ↗</button></section>
+            <section className="side-panel challenge-panel" id="space-challenges"><div className="side-panel-heading"><span>TAKE PART</span><b>✦</b></div><h3>Challenges & shared ideas</h3><p className="pulse-intro">Small invitations to make, explore, or try something with others.</p><div className="challenge-card"><span>THIS WEEK'S CHALLENGE</span><strong>{space.name === 'Games' ? 'Make a tiny game concept in 30 minutes.' : 'Share one discovery that changed your perspective.'}</strong><small>Join others · Create at your own pace</small><button onClick={() => { setDiscoveryFilter('Challenges'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore challenges ↗</button></div></section>
+            <section className="side-panel prompt-panel" id="space-questions"><div className="side-panel-heading"><span>QUESTIONS TO OPEN A DOOR</span><b>✧</b></div>{space.prompts.map((prompt, i) => <button className="prompt-item" key={prompt} onClick={() => { setDraft(prompt); setNotice('Question added to your composer. Make it yours before sharing.'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}><span>0{i + 1}</span><strong>{prompt}</strong><i>↗</i></button>)}</section>
+            <section className="side-panel meetup-panel" id="space-meetups"><div className="meetup-icon">⌖</div><p className="space-kicker">TAKE IT INTO THE WORLD</p><h3>Good conversations can leave the screen.</h3><p>Small gatherings, local meetups, workshops, walks, and shared experiences can grow from this space.</p><button onClick={() => { setDiscoveryFilter('Real-life meetups'); document.getElementById('activity')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore real-life meetups ↗</button></section>
             <div className="space-guideline"><span>✦</span><p><strong>Make room for every perspective.</strong> Be curious, respectful, and open to a conversation that takes an unexpected direction.</p></div>
           </aside>
         </div>
