@@ -25,6 +25,7 @@ export default function HomePageTwo() {
   const [status, setStatus] = useState('Checking your access…');
   const [email, setEmail] = useState('');
   const [search, setSearch] = useState('');
+  const [selectedIntentions, setSelectedIntentions] = useState([]);
 
   useEffect(() => {
     if (!supabase) {
@@ -76,6 +77,12 @@ export default function HomePageTwo() {
     window.location.replace('/Si/');
   }
 
+  function toggleIntention(id) {
+    setSelectedIntentions(current =>
+      current.includes(id) ? current.filter(item => item !== id) : [...current, id]
+    );
+  }
+
 
   if (!ready) {
     return (
@@ -123,6 +130,26 @@ export default function HomePageTwo() {
           <button className="home-two-button" onClick={signOut}>Sign out</button>
         </div>
       </header>
+
+      <nav className="signal-action-subnav" aria-label="What would you like to do?">
+        <span className="signal-action-label">WHAT WOULD YOU LIKE TO DO?</span>
+        <div className="signal-action-options">
+          {intentions.map(item => (
+            <button
+              type="button"
+              key={item.id}
+              className={'signal-action-option' + (selectedIntentions.includes(item.id) ? ' is-selected' : '')}
+              onClick={() => toggleIntention(item.id)}
+              aria-pressed={selectedIntentions.includes(item.id)}
+              title={item.description}
+            >
+              <span>{item.symbol}</span>
+              {item.title}
+              <i>{selectedIntentions.includes(item.id) ? '✓' : '+'}</i>
+            </button>
+          ))}
+        </div>
+      </nav>
 
       <aside className="signal-interest-sidebar" aria-label="Your interests">
         <div className="signal-sidebar-heading">
