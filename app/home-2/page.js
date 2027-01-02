@@ -238,7 +238,7 @@ export default function HomePageTwo() {
           ))}
         </div>
         <div className="signal-go-to">
-          <span>GO TO</span>
+          <span>EITHER</span>
           <a href="#your-signals">Discover <i>↗</i></a>
           <a href="#your-direction">Your direction <i>↗</i></a>
         </div>
