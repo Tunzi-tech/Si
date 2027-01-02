@@ -1115,3 +1115,19 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .beginning-spaces-footnote{max-width:1320px;margin:24px auto 0;color:#7f8cac;font-size:.7rem;line-height:1.65}
 @media(max-width:900px){.beginning-spaces-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.beginning-spaces{padding:68px 18px 60px}.beginning-spaces-heading{align-items:start}.beginning-spaces-index{display:none}.beginning-spaces-grid{grid-template-columns:1fr;gap:11px}.beginning-space-card{min-height:220px;padding:20px}}
+
+
+/* Spaces are part of the opening scene */
+.beginning-spaces-inside{grid-column:1/-1;grid-row:1;z-index:2;align-self:start;padding:0 0 28px;border:0;background:transparent}
+.beginning-spaces-inside .beginning-spaces-heading{margin-bottom:18px;align-items:end}
+.beginning-spaces-inside .beginning-spaces-heading .beginning-kicker{margin-bottom:9px}
+.beginning-spaces-inside .beginning-spaces-heading h2{font-size:clamp(2rem,4vw,3.35rem);margin-bottom:8px}
+.beginning-spaces-inside .beginning-spaces-heading>div>p:last-child{font-size:.78rem;max-width:650px}
+.beginning-spaces-inside .beginning-spaces-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.beginning-spaces-inside .beginning-space-card{min-height:190px;padding:17px 19px;border-radius:14px;background:linear-gradient(145deg,rgba(20,28,61,.82),rgba(8,14,34,.88));backdrop-filter:blur(10px)}
+.beginning-spaces-inside .beginning-space-card h3{font-size:1.12rem}
+.beginning-spaces-inside .beginning-space-card p{font-size:.75rem;line-height:1.55}
+.beginning-spaces-inside .beginning-space-tags{font-size:.58rem}
+.beginning-spaces-inside .beginning-spaces-footnote{max-width:1320px;margin:14px auto 0;font-size:.67rem}
+@media(max-width:800px){.beginning-spaces-inside{padding-bottom:24px}.beginning-spaces-inside .beginning-spaces-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.beginning-spaces-inside .beginning-space-card{min-height:190px}}
+@media(max-width:520px){.beginning-spaces-inside .beginning-spaces-heading{align-items:start}.beginning-spaces-inside .beginning-spaces-index{display:none}.beginning-spaces-inside .beginning-spaces-grid{grid-template-columns:1fr}.beginning-spaces-inside .beginning-space-card{min-height:160px}}
