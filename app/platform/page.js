@@ -293,7 +293,10 @@ export default function PlatformPage() {
 
       <aside className={"workspace-sidebar" + (sidebarOpen ? " is-open" : "")}>
         <div className="sidebar-brand-row">
-          <Link className="workspace-brand" href="/">Si</Link>
+          <div className="chapter-brand-group">
+            <span className="active-chapter-mark"><span>CHAPTER I</span><small>THE FIRST WAVE</small></span>
+            <Link className="workspace-brand" href="/">Si</Link>
+          </div>
           <button className="sidebar-close" type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}>×</button>
         </div>
         <div className="sidebar-section-label">WORKSPACE</div>
