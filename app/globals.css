@@ -1298,3 +1298,40 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
   .signal-action-option{min-height:35px;padding:0 9px;font-size:.63rem}
   .signal-interest-sidebar{top:173px}
 }
+
+
+/* Home Page 2 — interest picker */
+.signal-add-interest{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:37px;margin-top:14px;
+  border:1px dashed rgba(182,154,255,.34);border-radius:9px;background:rgba(145,112,255,.055);
+  color:#c7b5f3;font:inherit;font-size:.68rem;cursor:pointer;transition:background .18s,border-color .18s,color .18s
+}
+.signal-add-interest>span{font-size:1rem;color:#d0baff}
+.signal-add-interest:hover{border-color:rgba(182,154,255,.7);background:rgba(145,112,255,.13);color:#fff}
+.signal-interest-modal-backdrop{position:fixed;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,13,.76);backdrop-filter:blur(9px)}
+.signal-interest-picker{width:min(560px,100%);max-height:min(760px,90vh);display:flex;flex-direction:column;padding:25px;border:1px solid rgba(182,166,226,.24);border-radius:18px;background:linear-gradient(155deg,#1a1a30,#0c1120);box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.signal-interest-picker-heading{display:flex;justify-content:space-between;gap:18px;padding-bottom:18px}
+.signal-interest-picker-heading .signal-eyebrow{margin:0 0 8px}
+.signal-interest-picker-heading h2{margin:0;color:#f2effb;font-size:1.55rem;letter-spacing:-.04em;font-weight:600}
+.signal-interest-picker-heading p:last-child{max-width:410px;margin:8px 0 0;color:#a09bb4;font-size:.76rem;line-height:1.6}
+.signal-interest-picker-close{width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(182,166,226,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#dcd5ed;font-size:1.35rem;cursor:pointer}
+.signal-interest-picker-search{display:flex;align-items:center;gap:10px;min-height:43px;padding:0 12px;border:1px solid rgba(182,166,226,.18);border-radius:10px;background:rgba(4,8,18,.55);color:#bba8ed}
+.signal-interest-picker-search input{width:100%;border:0;outline:0;background:transparent;color:#f2effb;font:inherit;font-size:.8rem}
+.signal-interest-picker-search input::placeholder{color:#77738e}
+.signal-interest-picker-list{display:grid;gap:7px;overflow-y:auto;padding:14px 2px;min-height:100px}
+.signal-interest-choice{display:grid;grid-template-columns:30px minmax(0,1fr) 24px;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgba(182,166,226,.12);border-radius:10px;background:rgba(255,255,255,.025);color:#c8c3d8;text-align:left;cursor:pointer;transition:all .18s}
+.signal-interest-choice-symbol{color:var(--interest-color);font-size:1.15rem;text-align:center}
+.signal-interest-choice b{display:block;color:#e5e0f2;font-size:.76rem;font-weight:650}
+.signal-interest-choice small{display:block;margin-top:4px;color:#8e8aa1;font-size:.65rem;line-height:1.45}
+.signal-interest-choice>i{display:grid;place-items:center;width:22px;height:22px;border:1px solid rgba(182,166,226,.2);border-radius:7px;color:#858096;font-style:normal}
+.signal-interest-choice:hover,.signal-interest-choice.is-selected{border-color:color-mix(in srgb,var(--interest-color) 45%,transparent);background:color-mix(in srgb,var(--interest-color) 9%,transparent)}
+.signal-interest-choice.is-selected>i{border-color:var(--interest-color);background:var(--interest-color);color:#11101b}
+.signal-interest-no-match{padding:20px;color:#9993ad;text-align:center;font-size:.78rem}
+.signal-interest-picker-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid rgba(182,166,226,.13);color:#8f8aa4;font-size:.7rem}
+.signal-interest-picker-footer button{min-width:90px;padding:9px 16px;border:1px solid rgba(182,154,255,.5);border-radius:9px;background:linear-gradient(110deg,rgba(125,91,197,.7),rgba(80,73,151,.7));color:#fff;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+@media(max-width:650px){
+  .signal-add-interest{width:42px;height:38px;min-height:38px;margin:13px auto 0;padding:0;font-size:0}
+  .signal-add-interest>span{font-size:1.15rem}
+  .signal-interest-picker{padding:18px}
+  .signal-interest-picker-heading h2{font-size:1.3rem}
+}
