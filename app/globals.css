@@ -1262,3 +1262,39 @@ h1 { z-index: 1; font-size: clamp(5rem, 18vw, 10rem); letter-spacing: -.08em; ma
 .signal-next-step{width:calc(100% - 224px);margin-left:224px}
 @media(max-width:850px){.signal-next-step{width:calc(100% - 184px);margin-left:184px}}
 @media(max-width:650px){.signal-next-step{width:calc(100% - 58px);margin-left:58px}}
+
+
+/* Home Page 2 — action choices as a secondary top navigation */
+.signal-action-subnav{
+  position:sticky;top:0;z-index:6;min-height:58px;margin-left:224px;
+  display:flex;align-items:center;gap:22px;padding:9px clamp(18px,3vw,42px);
+  border-bottom:1px solid rgba(190,183,222,.1);
+  background:rgba(10,11,20,.88);backdrop-filter:blur(20px);
+}
+.signal-action-label{flex:0 0 auto;color:#77738e;font-size:.55rem;font-weight:800;letter-spacing:.15em;white-space:nowrap}
+.signal-action-options{display:flex;align-items:center;gap:7px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.signal-action-options::-webkit-scrollbar{display:none}
+.signal-action-option{
+  display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;
+  border:1px solid rgba(171,165,194,.13);border-radius:8px;
+  background:rgba(255,255,255,.025);color:#aaa6ba;font:inherit;font-size:.68rem;
+  white-space:nowrap;cursor:pointer;transition:all .2s ease
+}
+.signal-action-option>span{color:#b69aff;font-size:.9rem}
+.signal-action-option>i{color:#77738e;font-style:normal}
+.signal-action-option:hover,.signal-action-option.is-selected{
+  border-color:rgba(174,139,255,.48);background:rgba(92,67,137,.2);color:#f3edff
+}
+.signal-action-option.is-selected>i{color:#d8c4ff}
+.signal-interest-sidebar{top:136px}
+@media(max-width:850px){
+  .signal-action-subnav{margin-left:184px;gap:12px;padding-right:14px;padding-left:14px}
+  .signal-action-label{display:none}
+  .signal-interest-sidebar{top:136px}
+}
+@media(max-width:650px){
+  .signal-action-subnav{min-height:55px;margin-left:58px;padding:8px 10px}
+  .signal-action-options{gap:6px}
+  .signal-action-option{min-height:35px;padding:0 9px;font-size:.63rem}
+  .signal-interest-sidebar{top:173px}
+}
