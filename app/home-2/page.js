@@ -244,7 +244,6 @@ export default function HomePageTwo() {
           <a className="signal-nav-active" href="#home-discover">Discover</a>
           <a href="#rooms">Rooms</a>
           <a href="#your-signals">Spaces</a>
-          <a href="#your-direction">Your direction</a>
         </nav>
         <div className="signal-search-wrap signal-top-search">
           <span>⌕</span>
@@ -298,7 +297,7 @@ export default function HomePageTwo() {
         </div>
         <div className="signal-go-to">
           <span>EITHER</span>
-          <a href="#your-signals">Discover <i>↗</i></a>
+          <a href="#your-signals">Calls <i>↗</i></a>
           <a href="#your-direction">Your direction <i>↗</i></a>
         </div>
       </nav>
