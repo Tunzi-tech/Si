@@ -255,7 +255,13 @@ export default function SubjectSpacePage({ subject }) {
     <main className={'community-space space-' + space.color}>
       <header className="community-header">
         <Link className="community-brand" href="/home-2/">Si<span>.</span></Link>
-        <nav aria-label="Space navigation"><Link href="/home-2/">Discover</Link><a className="current" href="#activity">Community</a><a href="#rooms">Rooms</a><a href="#events">Events</a></nav>
+        <nav className="community-primary-nav" aria-label="Main navigation">
+          <Link href="/home-2/#home-discover">Discover</Link>
+          <a className="current" href="#space-topics">Subjects</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#events">Events</a>
+          <Link href="/home-2/#your-direction">Your direction</Link>
+        </nav>
         <button type="button" className="space-nav-trigger" aria-expanded={showSpaceNav} onClick={() => setShowSpaceNav(value => !value)}>{showSpaceNav ? "Close menu" : "Explore space"} <span>{showSpaceNav ? "×" : "☰"}</span></button>
         <div className="community-account"><span>{email}</span><button onClick={signOut}>Sign out</button></div>
       </header>
