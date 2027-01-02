@@ -50,7 +50,7 @@ export default function Home() {
         </div>
         <p className="beginning-spaces-footnote">These spaces are starting points, not labels. You can explore more than one, follow a question, or simply see what people are discovering.</p>
       </section>
-        <div className="beginning-copy">
+        <div className="beginning-copy" id="first-wave">
           <p className="beginning-kicker"><span /> CHAPTER I — THE FIRST WAVE</p>
           <h1>The New<br /><em>Beginning.</em></h1>
           <p className="beginning-subtitle">Every beginning starts with a thought.</p>
@@ -73,7 +73,7 @@ export default function Home() {
 
 
 
-      <ChapterUpdates />
+      <aside className="beginning-chapter-rail" aria-label="Si chapters">\n        <p className="beginning-rail-label">THE CHAPTERS</p>\n        <a className="beginning-rail-item is-current" href="#first-wave"><span className="beginning-rail-number">01</span><span className="beginning-rail-copy"><strong>The First Wave</strong><small>Read the opening chapter</small></span><i>↗</i></a>\n        <div className="beginning-rail-item is-upcoming"><span className="beginning-rail-number">02</span><span className="beginning-rail-copy"><strong>From curiosity to connection</strong><small>Coming in a later wave</small></span></div>\n        <div className="beginning-rail-item is-upcoming"><span className="beginning-rail-number">03</span><span className="beginning-rail-copy"><strong>When ideas become action</strong><small>Taking shape</small></span></div>\n      </aside>\n\n      <ChapterUpdates />
       <section className="beginning-next">
         <p className="beginning-kicker">THE STORY CONTINUES</p>
         <h2>Not everything is here yet.<br /><em>That is part of the beginning.</em></h2>
