@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ChapterUpdates from '../components/ChapterUpdates';
 
 const chapterSignals = [
   { number: '01', title: 'Spaces to explore', detail: 'Subjects become places to meet, exchange ideas, and discover different perspectives.', color: 'violet' },
@@ -39,6 +40,7 @@ export default function Home() {
         <div className="beginning-bottom-note"><span className="beginning-star">✦</span><div><strong>THE FIRST WAVE</strong><p>A new beginning, a growing community, and a world of possibilities.</p></div><span className="beginning-bottom-line" /><span className="beginning-bottom-status">01 / IN MOTION</span></div>
       </section>
 
+      <ChapterUpdates />
       <section className="beginning-next">
         <p className="beginning-kicker">THE STORY CONTINUES</p>
         <h2>Not everything is here yet.<br /><em>That is part of the beginning.</em></h2>
