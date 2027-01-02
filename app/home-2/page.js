@@ -339,6 +339,9 @@ export default function HomePageTwo() {
             </button>
           </>
         )}
+        <div className="signal-sidebar-directory">
+          <Link href="/directory/"><span>▦</span> Open directory <i>↗</i></Link>
+        </div>
         <div className="signal-sidebar-foot">INTERESTS CAN CHANGE</div>
       </aside>
 
