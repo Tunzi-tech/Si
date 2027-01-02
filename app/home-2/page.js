@@ -164,7 +164,7 @@ export default function HomePageTwo() {
       <main className="page home-choice-page">
         <div className="orb" aria-hidden="true" />
         <p className="eyebrow">SI / HOME PAGE 2</p>
-        <h1 className="choice-title">Seei<span className="brand-blue-a">a</span>.</h1>
+        <h1 className="choice-title">Seie<span className="brand-blue-a">a</span>.</h1>
         <p className="intro">{status}</p>
       </main>
     );
@@ -185,7 +185,7 @@ export default function HomePageTwo() {
       <header className="home-two-header signal-header">
         <div className="chapter-brand-group">
           <span className="active-chapter-mark"><span>CHAPTER I</span><small className="chapter-title-stage"><span className="chapter-title-first">THE FIRST WAVE</span><span className="chapter-title-next">The New <em>Beginning.</em></span></small></span>
-          <Link className="home-two-brand" href="/">Seei<span className="brand-blue-a">a</span><span className="brand-point">.</span></Link>
+          <Link className="home-two-brand" href="/">Seie<span className="brand-blue-a">a</span><span className="brand-point">.</span></Link>
         </div>
         <nav className="signal-nav" aria-label="Main navigation">
           <a className="signal-nav-active" href="#your-signals">Discover</a>
@@ -359,7 +359,7 @@ export default function HomePageTwo() {
       </section>
 
       <footer className="signal-footer">
-        <Link className="home-two-brand" href="/">Seei<span className="brand-blue-a">a</span><span className="brand-point">.</span></Link>
+        <Link className="home-two-brand" href="/">Seie<span className="brand-blue-a">a</span><span className="brand-point">.</span></Link>
         <span>A space shaped by what people bring into it.</span>
         <div><Link href="/choose/">Switch home</Link><Link href="/platform/">Home Page 1</Link></div>
       </footer>
