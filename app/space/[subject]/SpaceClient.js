@@ -192,6 +192,14 @@ export default function SubjectSpacePage({ subject }) {
   const [showSpaceNav, setShowSpaceNav] = useState(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get('topic');
+    if (!topic) return;
+    setSelectedTopic(topic);
+    window.setTimeout(() => document.getElementById('space-topics')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  }, []);
+
+  useEffect(() => {
     if (!supabase) { setStatus('Authentication is not configured.'); return; }
     let active = true;
     async function verifyAccess() {
