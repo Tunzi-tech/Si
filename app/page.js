@@ -38,18 +38,18 @@ export default function Home() {
       </header>
 
       <section className="beginning-welcome" aria-label="Discover Si and get started">
-        <div className="beginning-welcome-intro">
+        <div className="beginning-welcome-intro beginning-welcome-intro-compact">
           <p className="beginning-kicker"><span /> A PLACE TO FIND WHAT MOVES YOU</p>
           <h1>What brings you <em>here?</em></h1>
-          <p>Si brings people together around questions, interests, and things they want to make happen. You can look around, join something, or start with an idea of your own.</p>
+          <p>Explore questions, meet around shared interests, join activities, or turn an idea into something together. Choose a path to see where it can lead.</p>
         </div>
         <WelcomeExperiences />
-        <div className="beginning-welcome-quick">
+        <nav className="beginning-welcome-quick beginning-welcome-quick-first" aria-label="Quick ways into Si">
           <span>ALREADY KNOW WHERE YOU WANT TO GO?</span>
-          <Link href="#in-motion">Join a conversation</Link>
-          <Link href="#spaces">Find a subject</Link>
-          <Link href="/login/">Sign in</Link>
-        </div>
+          <Link href="#in-motion"><i>◉</i> Join a conversation <b>↗</b></Link>
+          <Link href="#spaces"><i>⌁</i> Find a subject <b>↗</b></Link>
+          <Link href="/login/"><i>↗</i> Sign in <b>↗</b></Link>
+        </nav>
       </section>
 
       <section className="beginning-hero">
